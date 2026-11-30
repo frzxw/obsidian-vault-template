@@ -1,0 +1,25 @@
+# Vault orientation for AI agents
+
+This vault is a personal knowledge base managed jointly by its owner and AI agents.
+Read AGENTS.md first, then System/conventions.md (the authoritative rulebook),
+then System/Memory/INDEX.md and only the Memory files you need, then
+NEXT SESSION PROMPT.md, then the latest note in Calendar/Daily/.
+Do not read the whole vault.
+
+Layout (ACE frame): Atlas/ holds knowledge (Notes, Sources, Snippets, Logs, Maps,
+People, Decisions). Calendar/ holds time (Daily, Weekly, Monthly, Quarterly, Yearly
+review notes, Handoffs). Efforts/ holds action (Goals, Projects, Areas, Habits);
+feature notes are kanban tickets on Views/Active Work.base. Inbox/ holds raw
+captures, Imports/ holds read-only machine-synced material, System/ holds the
+rulebook, schema, tag registry, agent registry, operations log, memory, and
+templates. Archive/ holds dormant material. Attachments/ holds binaries.
+
+Every note has exactly one type from the closed schema in System/Schema.md.
+Templates in System/Templates/ define each note type's shape. Tags come only
+from System/Tags.md. Agents register in System/Agents.md and log writes in
+System/Log.md.
+
+Write contract: search titles and aliases before creating, never delete owner
+content without confirmation, supersede instead of deleting, never write
+secrets here. End every working session by archiving the handoff to
+Calendar/Handoffs/ and rewriting NEXT SESSION PROMPT.md.
