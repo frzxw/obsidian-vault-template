@@ -17,11 +17,20 @@ tags: [literature]
 _Fictional example of a source note: a summary in your own words, not a copy._
 _Direct quotes are marked clearly and kept to what is necessary._
 
-## Summary
--
+## Source
+- Authors: Example Author
+- URL / DOI: https://example.com/source
+- Date read: 2026-01-06
 
-## Key points
--
+## Key claims
+1. The source argues its central point with one memorable example.
+
+## Evidence / quotes
+> A short, clearly marked quote, kept to what is necessary.
 
 ## My take
--
+One durable fact from this source was promoted into [[Example Evergreen Note]].
+
+## Related
+- Applies to: [[Example Project]]
+- Distilled into: [[Example Evergreen Note]]

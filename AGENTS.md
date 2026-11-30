@@ -34,6 +34,11 @@ one authoritative file. Read that first, then act by it.
 - Status is a frontmatter property, never a `#status/` tag.
 - Never add a `type`, `status`, or tag value that is not in `System/Schema.md`
   or `System/Tags.md`.
+- Write all note content in English. No exceptions for memory files or headings.
+- Always start a typed note from its template in `System/Templates/`; never
+  delete or rename the template's headings.
+- Every content note links to at least one entity note (project, area, goal, or
+  related note). An unlinked note fails the linter and the graph standard.
 
 ## The vault-owner principle
 This is a single-owner vault: every note exists to serve the owner's memory, planning, and

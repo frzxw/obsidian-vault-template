@@ -21,7 +21,7 @@ _data minimal (conventions section 14)._
 
 ## Context
 - How the owner knows them:
-- Relevant ongoing work:
+- Relevant ongoing work: [[Example Project]]
 
 ## Notes
 -

@@ -2,6 +2,7 @@
 # Ignore all Obsidian machine state, then re-allow the config worth shipping.
 .obsidian/*
 !.obsidian/community-plugins.json
+!.obsidian/graph.json
 !.obsidian/core-plugins.json
 !.obsidian/daily-notes.json
 !.obsidian/plugins/

@@ -18,3 +18,6 @@ _here; they live in `Efforts/Projects/` and link back to this area._
 
 ## Review rhythm
 - (when this area gets reviewed, and what gets checked)
+
+## Linked goals and projects
+- Served by [[Example Goal]] and [[Example Project]].

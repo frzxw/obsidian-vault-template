@@ -97,6 +97,12 @@ If the relevant context isn't in those files, ask the user rather than guessing.
   meaning of an existing property — add a new one and migrate.
 - One property name carries exactly one type across the whole vault. A name reused
   with a different type corrupts every Bases view that reads it.
+- **English only.** All note content — titles, bodies, headings, memory files — is
+  written in English, so every agent and every future reader works in one language.
+  Quoted source material keeps its original language inside a quote block.
+- **Template first.** Every typed note starts from its template in
+  `System/Templates/`. The template's frontmatter keys and `##` headings are a
+  contract: never delete, rename, or reorder them. Add sections below, not instead.
 
 ## 7. Board model — document-as-ticket
 
@@ -130,6 +136,12 @@ tags or wikilinks that aren't justified — sparse beats noisy.
 
 Links go in the note **body**, never only in frontmatter — YAML backlinks are invisible
 to the graph. Rename and move notes inside Obsidian so links update automatically.
+
+**Graph standard.** The graph view is a primary navigation surface, so it is kept
+clean by rule: every content note links to at least one entity (its project, area,
+goal, or a related note) and is linked back to or registered in the nearest MOC.
+An isolated note is a defect, not a style choice. Graph color groups are defined
+once in `.obsidian/graph.json`, keyed by `type` — do not restyle the graph locally.
 
 ## 10. MOC maintenance
 
@@ -211,3 +223,24 @@ Rules that keep multiple agents from corrupting each other's work:
 - **People notes hold minimal PII.** Record only what the relationship needs:
   a name, a role, and the contact channel the owner actually uses. No identity
   numbers, no private addresses, no third-party personal data.
+
+## 15. Standards and enforcement
+
+Every standard in this file maps to a mechanical check. A rule without a check is
+a wish; the linter is what makes these rules real.
+
+| Standard | Rule | Enforced by |
+|---|---|---|
+| Language | All content in English (§6) | Linter language check (error) |
+| Schema | `type` and properties from [[Schema]] only (§6) | Linter schema + enum checks (error) |
+| Templates | Notes start from their template; headings are a contract (§6) | Linter heading check (error) |
+| Tags | Closed vocabulary from `System/Tags.md` (§6, §9) | Linter tag check (error) |
+| Graph | Every content note linked at least once; no orphans (§9) | Linter graph check (error) |
+| Secrets | No credentials in any note (§3) | Linter secret scan + gitleaks (error) |
+| Views | Dashboards are Bases files in `Views/` (§2) | Linter Bases structure check (error) |
+
+Enforcement runs at three points: the pre-commit hook before a commit lands,
+GitHub Actions on every push and pull request, and a manual
+`python3 tools/lint_vault.py` run after any Schema, Tags, or conventions change
+and at the monthly review. A red linter is fixed before new content is added;
+warnings are reviewed at the weekly review.

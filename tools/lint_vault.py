@@ -8,12 +8,20 @@ Checks (stdlib only, run from the vault root):
    stay inside their allowed values.
 3. Required properties per type are present.
 4. Tags come only from the closed registry (System/Tags.md).
-5. No secret-shaped strings anywhere in the vault.
-6. Wikilinks in note bodies resolve to a real note (warning only).
-7. Orphan notes are reported (warning only).
+5. Note content is written in English (conventions section 6): a body that
+   uses three or more distinct Indonesian stopwords fails.
+6. Typed notes keep the headings of their template (conventions section 6):
+   the template's `##` sections are a contract.
+7. Graph standard (conventions section 9): every content note links to at
+   least one other note or is linked from one. Isolated notes fail.
+8. No secret-shaped strings anywhere in the vault.
+9. Wikilinks in note bodies resolve to a real note (warning only).
+10. Bases files carry the required `filters:` and `views:` structure.
 
 Files without frontmatter are skipped when they are known prose documents
-(README, AGENTS, conventions, GitHub health files, and similar).
+(README, AGENTS, conventions, GitHub health files, and similar). System/
+files are infrastructure: schema, tag, and secret checks apply to them,
+but template-heading and graph checks do not.
 
 Exit code: 1 when any error is found, 0 otherwise. Warnings never fail.
 """
@@ -38,6 +46,7 @@ SKIP_FILES = {
     "Atlas/Decisions/README.md",
 }
 TEMPLATE_PREFIX = "System/Templates/"
+SYSTEM_PREFIX = "System/"
 
 KNOWN_TYPES = {
     "project", "goal", "feature", "task", "habit", "adr", "decision", "bug",
@@ -82,6 +91,44 @@ REQUIRED = {
     "log": ["date", "category", "metric", "value"],
 }
 
+# The `##` sections each type inherits from its template in System/Templates/.
+# A note missing one has broken the template contract (conventions section 6).
+REQUIRED_HEADINGS = {
+    "project": ["Overview", "Goals", "Stack", "Architecture", "Milestones"],
+    "feature": ["Subtasks", "Notes"],
+    "adr": ["Context", "Decision", "Alternatives considered", "Consequences"],
+    "decision": ["Context", "Decision", "Decision Owner", "Revisit Trigger"],
+    "bug": ["Symptom", "Root cause", "Fix"],
+    "meeting": ["Agenda", "Notes", "Decisions", "Action items"],
+    "literature": ["Key claims", "My take"],
+    "knowledge": ["Related"],
+    "person": ["Context", "Notes"],
+    "area": ["Standard to maintain", "Review rhythm"],
+    "goal": ["Why", "Measure of success", "Linked projects"],
+    "habit": ["The habit", "Tracking"],
+    "log": ["Reading"],
+    "daily": ["Focus today", "Log"],
+}
+REVIEW_HEADINGS_WEEKLY = ["Clear", "Review", "Reflect", "Handoff"]
+REVIEW_HEADINGS_PERIOD = ["What changed", "Goals and areas", "Carry forward"]
+
+# Types that must be connected to the graph (conventions section 9).
+GRAPH_TYPES = {
+    "project", "goal", "feature", "task", "habit", "adr", "decision", "bug",
+    "meeting", "literature", "knowledge", "area", "person", "retro",
+    "snippet", "log", "review",
+}
+
+# Distinctively Indonesian function words. Three or more distinct hits in one
+# note body mark the note as not written in English (conventions section 6).
+INDONESIAN_STOPWORDS = {
+    "yang", "dan", "atau", "dengan", "untuk", "adalah", "tidak", "dalam",
+    "pada", "dari", "oleh", "sebagai", "juga", "akan", "sudah", "belum",
+    "saat", "ketika", "karena", "agar", "contoh", "catatan", "pemilik",
+    "keputusan", "sesi", "jangan", "harus", "perlu", "bisa", "masuk",
+    "lalu", "diberi", "tinggal", "semua", "setiap", "bila", "bagi",
+}
+
 SECRET_PATTERNS = [
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
@@ -119,6 +166,20 @@ def parse_list(raw: str) -> list[str]:
     return [raw] if raw else []
 
 
+def body_of(text: str) -> str:
+    return text.split("---", 2)[-1] if text.startswith("---") else text
+
+
+def strip_code(body: str) -> str:
+    return re.sub(r"```.*?```", " ", body, flags=re.DOTALL)
+
+
+def extract_links(props: dict[str, str], body: str) -> list[str]:
+    links = re.findall(r"\[\[([^\]|#]+)", body)
+    links += re.findall(r"\[\[([^\]|#]+)", " ".join(props.values()))
+    return [link.strip() for link in links if link.strip()]
+
+
 def load_tag_registry() -> set[str]:
     tags_file = ROOT / "System" / "Tags.md"
     if not tags_file.exists():
@@ -141,7 +202,18 @@ def main() -> int:
             str(p.relative_to(ROOT)).startswith(s) for s in SKIP_PREFIXES
         )
     }
+
+    def resolve(target: str) -> str | None:
+        if target in note_names:
+            return target
+        if Path(target).stem in note_names:
+            return Path(target).stem
+        if target in all_files or f"{target}.md" in all_files:
+            return Path(target).stem
+        return None
+
     checked = 0
+    parsed: dict[str, tuple[dict[str, str], str, str]] = {}
 
     for path in md_files:
         rel = str(path.relative_to(ROOT))
@@ -153,7 +225,9 @@ def main() -> int:
 
         props = parse_frontmatter(text)
         if props is None:
-            if rel not in SKIP_FILES:
+            # Imports are machine-owned and handoffs are plain session prose:
+            # neither carries vault frontmatter by design.
+            if rel not in SKIP_FILES and not rel.startswith(("Imports/", "Calendar/Handoffs/")):
                 warnings.append(f"{rel}: no frontmatter (skipped type checks)")
             continue
         if "type" not in props:
@@ -162,6 +236,8 @@ def main() -> int:
             continue
 
         checked += 1
+        body = body_of(text)
+        parsed[rel] = (props, body, path.stem)
         ntype = props["type"]
         if ntype not in KNOWN_TYPES:
             errors.append(f"{rel}: unknown type '{ntype}' (not in System/Schema.md)")
@@ -183,22 +259,57 @@ def main() -> int:
             if tag and tag not in registry:
                 errors.append(f"{rel}: tag '{tag}' is not registered in System/Tags.md")
 
-        if not rel.startswith(TEMPLATE_PREFIX) and rel != "System/Schema.md":
-            body = text.split("---", 2)[-1]
-            links = re.findall(r"\[\[([^\]|#]+)", body)
-            links += re.findall(r"\[\[([^\]|#]+)", " ".join(props.values()))
-            for link in links:
-                target = link.strip()
-                resolved = (
-                    target in note_names
-                    or Path(target).stem in note_names
-                    or target in all_files
-                    or f"{target}.md" in all_files
-                )
-                if target and not resolved:
+        # Language standard: English only (conventions section 6).
+        words = set(re.findall(r"[a-z]+", strip_code(body).lower()))
+        hits = words & INDONESIAN_STOPWORDS
+        if len(hits) >= 3:
+            errors.append(
+                f"{rel}: content does not read as English "
+                f"(Indonesian stopwords found: {', '.join(sorted(hits))})"
+            )
+
+        in_system = rel.startswith(SYSTEM_PREFIX)
+        if not rel.startswith(TEMPLATE_PREFIX) and not in_system and rel != "System/Schema.md":
+            for link in extract_links(props, body):
+                if resolve(link) is None:
                     warnings.append(f"{rel}: unresolved wikilink [[{link}]]")
-            if not links and ntype not in {"daily", "moc", "dashboard"}:
-                warnings.append(f"{rel}: orphan note (no outgoing wikilinks)")
+
+        # Template contract: required headings survive (conventions section 6).
+        if not rel.startswith(TEMPLATE_PREFIX) and not in_system:
+            headings = [
+                line.lstrip("#").strip().lower()
+                for line in body.splitlines()
+                if line.startswith("## ")
+            ]
+            required = list(REQUIRED_HEADINGS.get(ntype, []))
+            if ntype == "review":
+                required = (
+                    REVIEW_HEADINGS_WEEKLY
+                    if props.get("period") == "weekly"
+                    else REVIEW_HEADINGS_PERIOD
+                )
+            for req in required:
+                if not any(req.lower() in h for h in headings):
+                    errors.append(
+                        f"{rel}: type {ntype} is missing its template heading '{req}'"
+                    )
+
+    # Graph standard: no isolated content notes (conventions section 9).
+    degree: dict[str, int] = {}
+    for rel, (props, body, stem) in parsed.items():
+        degree.setdefault(stem, 0)
+        for link in extract_links(props, body):
+            target = resolve(link)
+            if target and target != stem:
+                degree[stem] = degree.get(stem, 0) + 1
+                degree[target] = degree.get(target, 0) + 1
+    for rel, (props, body, stem) in parsed.items():
+        if rel.startswith((TEMPLATE_PREFIX, SYSTEM_PREFIX)) or rel.startswith("Inbox/"):
+            continue
+        if props["type"] in GRAPH_TYPES and degree.get(stem, 0) == 0:
+            errors.append(
+                f"{rel}: isolated note (type {props['type']} has no link to or from any note)"
+            )
 
     for base in sorted(ROOT.rglob("*.base")):
         rel = str(base.relative_to(ROOT))
