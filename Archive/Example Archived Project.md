@@ -2,6 +2,11 @@
 title: Example Archived Project
 status: archived
 type: project
+id: 20260101-example-archived-project
+summary: "Archived example project, replaced by [[Example Project]]. Kept as the shape reference for archived projects."
+sensitivity: private
+source-type: human-stated
+superseded-by: "[[Example Project]]"
 stack: [Markdown]
 repo-url:
 started: 2025-09-01
@@ -20,6 +25,7 @@ _letting it pose as current truth: the note keeps its full shape, its status_
 _becomes `archived`, and it moves here. Its successor is [[Example Project]]._
 
 ## Overview
+Replaced by [[Example Project]]; kept as the shape reference for archived projects.
 > A small project that ran in late 2025 and ended on schedule.
 
 ## Goals

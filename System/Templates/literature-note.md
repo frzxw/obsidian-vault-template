@@ -1,6 +1,11 @@
 ---
 title: "<% tp.file.title %>"
 type: literature
+id: "<% tp.date.now('YYYYMMDD') %>-<% tp.file.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') %>"
+summary:
+sensitivity: private
+source-type:
+confidence:
 source: 
 source-url: 
 authors: []

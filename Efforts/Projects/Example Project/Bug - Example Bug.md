@@ -3,6 +3,10 @@ title: Bug - Example Bug
 date: 2026-01-04
 project: "[[Example Project]]"
 type: bug
+id: 20260106-example-bug
+summary: "Review cards repeat inside one session instead of spacing across days."
+sensitivity: private
+source-type: human-stated
 status: open
 severity: medium
 tags: [bug]

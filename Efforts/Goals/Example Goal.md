@@ -1,5 +1,9 @@
 ---
 type: goal
+id: 20260101-example-goal
+summary: "Ship the Example Project MVP by the end of March 2026."
+sensitivity: private
+source-type: human-stated
 title: Example Goal
 status: active
 target-date: 2026-12-31

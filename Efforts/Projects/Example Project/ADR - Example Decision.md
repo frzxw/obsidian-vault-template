@@ -3,6 +3,11 @@ title: ADR - Example Decision
 date: 2026-01-03
 status: accepted
 type: adr
+id: 20260101-example-adr
+summary: "Store review state in D1 rather than KV. Accepted for Example Project."
+sensitivity: private
+source-type: human-stated
+confidence: high
 project: "[[Example Project]]"
 tags: [adr]
 ---

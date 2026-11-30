@@ -107,6 +107,20 @@ If the relevant context isn't in those files, ask the user rather than guessing.
 - **English only.** All note content (titles, bodies, headings, memory files) is
   written in English, so every agent and every future reader works in one language.
   Quoted source material keeps its original language inside a quote block.
+- **Judgment metadata.** Five properties tell an agent how to treat a note,
+  and each has exactly one trigger that writes it, because a field without a
+  trigger goes stale and stale metadata misleads agents:
+  `summary` is written at creation and rewritten when the note changes
+  materially. `sensitivity` is set at creation (absent means `private`) and
+  only the owner may lower it; agents never quote a `private` note outside
+  the vault and never quote a `secret` note at all. `source-type` is set at
+  creation and never edited. `confidence` is set at creation on knowledge,
+  literature, decision, and memory notes, and changes only when the evidence
+  changes. `verified-at` is set whenever `verified` is set or changed.
+  `superseded-by` is written by the agent or owner who writes the
+  replacement, in the same change, with `supersedes` on the new note. `id`
+  is assigned at creation and never changes. `valid-until` is set on memory
+  facts that have a known horizon.
 - **Template first.** Every typed note starts from its template in
   `System/Templates/`. The template's frontmatter keys and `##` headings are a
   contract: never delete, rename, or reorder them. Add sections below, not instead.
@@ -260,6 +274,7 @@ a wish; the linter is what makes these rules real.
 | Graph | Every content note linked at least once; no orphans (§9) | Linter graph check (error) |
 | Graph reachability | Every content note reachable from Home, a MOC, or the handoff prompt (§9) | Linter reachability check (warning) |
 | Provenance | Agent-written notes carry `generated` and `model`; edits set `last-edited-by` (§5) | Linter provenance check (warning) |
+| Judgment metadata | `sensitivity`, `confidence`, `source-type` stay inside their enums; `id` is unique; `verified` pairs with `verified-at` (§6) | Linter enum and uniqueness checks (error), pair check (warning) |
 | Secrets | No credentials in any note (§3) | Linter secret scan + gitleaks (error) |
 | Views | Dashboards are Bases files in `Views/` (§2) | Linter Bases structure check (error) |
 

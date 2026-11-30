@@ -1,6 +1,10 @@
 ---
 title: Example Meeting
 type: meeting
+id: 20260105-example-meeting
+summary: "Kickoff notes for Example Project: scope, stack, and the first milestone."
+sensitivity: private
+source-type: human-stated
 date: 2026-01-05
 attendees: ["[[Example Person]]"]
 project: "[[Example Project]]"

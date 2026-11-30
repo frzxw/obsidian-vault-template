@@ -2,6 +2,10 @@
 title: "<% tp.file.title %>"
 date: "<% tp.date.now('YYYY-MM-DD') %>"
 type: bug
+id: "<% tp.date.now('YYYYMMDD') %>-<% tp.file.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') %>"
+summary:
+sensitivity: private
+source-type:
 project: "[[Project Name]]"
 status: open
 severity: medium

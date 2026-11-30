@@ -1,5 +1,10 @@
 ---
 type: decision
+id: 20260101-example-decision
+summary: "Decision to run the linter before every commit instead of after. Revisit if commit friction grows."
+sensitivity: internal
+source-type: human-stated
+confidence: high
 date: 2026-01-01
 status: accepted
 owner: Vault owner

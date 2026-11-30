@@ -1,5 +1,9 @@
 ---
 type: habit
+id: 20260101-example-habit
+summary: "Example habit definition: what counts, when it runs, and where the record lives."
+sensitivity: private
+source-type: human-stated
 title: Example Habit
 status: active
 cadence: daily

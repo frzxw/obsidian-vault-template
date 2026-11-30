@@ -1,5 +1,9 @@
 ---
 type: knowledge
+id: 20260101-queries
+summary: "The query library: named Dataview and core search queries for reading the vault fast."
+sensitivity: internal
+source-type: human-stated
 tags: [meta]
 ---
 
@@ -128,6 +132,40 @@ Notes per agent and model:
 TABLE length(rows) AS "Notes"
 WHERE generated
 GROUP BY generated + " / " + model
+```
+
+## Judgment metadata
+
+Low-confidence notes, to corroborate before acting on them:
+
+```dataview
+TABLE summary, source-type, verified-at
+WHERE confidence = "low"
+SORT file.mtime ASC
+```
+
+Verified notes whose verification is older than 90 days:
+
+```dataview
+TABLE verified, verified-at, summary
+WHERE verified AND verified-at AND verified-at < date(today) - dur(90 days)
+SORT verified-at ASC
+```
+
+Superseded notes (history only; follow the link to the replacement):
+
+```dataview
+TABLE superseded-by, summary
+WHERE superseded-by
+SORT file.name ASC
+```
+
+Notes with no summary yet (triage debt; clear at the weekly review):
+
+```dataview
+LIST
+WHERE type AND !summary AND !startswith(file.path, "System/Templates")
+SORT file.mtime ASC
 ```
 
 ## Hygiene

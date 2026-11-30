@@ -1,5 +1,9 @@
 ---
 type: dashboard
+id: 20260101-home
+summary: "Vault dashboard: board, inbox, goals, and decisions at a glance. Start here."
+sensitivity: internal
+source-type: human-stated
 tags: [dashboard]
 ---
 

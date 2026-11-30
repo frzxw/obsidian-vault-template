@@ -20,6 +20,11 @@ one-off task detail go in the daily note instead.
    Memory files hold one line per fact; a correction replaces the old
    line, it does not pile up next to it.
 3. Set `updated` and `valid-as-of` to today on the file you touched.
+   New facts carry `source-type` and `confidence`; a fact with a known
+   horizon also carries `valid-until`. A fact the owner stated is
+   `source-type: human-stated`; a fact you inferred is
+   `agent-inference` with `confidence` no higher than `medium` until
+   the owner confirms it.
 4. Log the change in `System/Log.md`.
 
 ## Refresh (weekly routine)

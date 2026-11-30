@@ -1,5 +1,9 @@
 ---
 type: person
+id: 20260101-example-person
+summary: "Example collaborator on [[Example Project]]. Contact cadence and open items live here."
+sensitivity: private
+source-type: human-stated
 status: active
 role: Example role
 organization: Example Org

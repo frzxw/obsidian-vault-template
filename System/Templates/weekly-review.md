@@ -1,5 +1,9 @@
 ---
 type: review
+id: "<% tp.date.now('YYYYMMDD') %>-<% tp.file.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') %>"
+summary:
+sensitivity: private
+source-type:
 date: "<% tp.date.now('YYYY-MM-DD') %>"
 period: weekly
 tags: [review]

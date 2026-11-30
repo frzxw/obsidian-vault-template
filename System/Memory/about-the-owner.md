@@ -1,5 +1,12 @@
 ---
 type: memory
+id: 20260101-about-the-owner
+summary: "Durable facts about the vault owner: identity, work, and constraints."
+sensitivity: private
+source-type: human-stated
+confidence: high
+verified: [human:owner]
+verified-at: 2026-01-01
 category: person
 created: 2026-01-01
 updated: 2026-01-01

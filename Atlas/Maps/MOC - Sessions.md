@@ -1,5 +1,9 @@
 ---
 type: moc
+id: 20260101-moc-sessions
+summary: "Map of session handoffs and daily notes."
+sensitivity: internal
+source-type: human-stated
 tags: [moc]
 ---
 

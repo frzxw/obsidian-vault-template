@@ -31,9 +31,14 @@ sequences the session around it.
 3. Archive the outgoing handoff to
    `Calendar/Handoffs/YYYY-MM-DD HHmm <agent-id>.md` (done, blocked,
    next), then rewrite `NEXT SESSION PROMPT.md` to match.
-4. Stamp provenance: notes you created carry `generated` (your registry
-   ID plus timestamp) and `model` (the model you are running); notes you
-   edited carry `last-edited-by` set to your ID.
+4. Stamp provenance and judgment metadata: notes you created carry
+   `generated` (your registry ID plus timestamp), `model`, an `id`, a
+   one-line `summary`, `sensitivity` (default `private`), and
+   `source-type`. Notes you edited carry `last-edited-by` set to your
+   ID. When you verify a note, set `verified-at` to today. When your
+   work replaces a note, set `superseded-by` on the old note and
+   `supersedes` on the new one in the same change. Triggers are defined
+   in conventions section 6; a field with no trigger is left empty.
 5. Append one line per create, edit, merge, or supersede to
    `System/Log.md`.
 6. Run `python3 tools/lint_vault.py`. Fix what is mechanical; report what

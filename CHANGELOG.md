@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   graph standard that forbids isolated content notes.
 - Linter checks for language, template headings, and graph connectivity.
 - `.obsidian/graph.json` with color groups per note type.
+- Judgment metadata (the agent-awareness tier): `summary`, `sensitivity`,
+  `superseded-by` and `supersedes`, `verified-at`, `confidence`,
+  `source-type`, `valid-until`, and a stable `id` on every note, each with
+  one named write trigger in the conventions so the fields cannot quietly
+  go stale. Enums and ID uniqueness are linter errors; the `verified` and
+  `verified-at` pair is a warning. All templates generate the `id`, and
+  every example note carries the new fields filled in.
 - Provenance and observability: agent-written notes record the agent and
   the model in frontmatter (`generated`, `model`, `last-edited-by`), with
   authorship queries in `System/Queries.md` and the ops log as the

@@ -1,5 +1,9 @@
 ---
 type: task
+id: 20260102-example-task
+summary: "Write the README section for the review queue."
+sensitivity: private
+source-type: human-stated
 status: todo
 due: 2026-01-10
 scheduled: 2026-01-08

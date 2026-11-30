@@ -34,6 +34,11 @@ options:
   call).
 - A note with `generated` but no `model`: report it. Never guess which
   model wrote a note after the fact.
+- A `sensitivity` value an agent wants to lower: stop. Only the owner
+  lowers sensitivity; agents may raise it when a note turns out to hold
+  more than its rating suggests.
+- A duplicate `id`: report both paths. IDs are never reassigned by an
+  agent; the owner decides which note keeps it.
 - A note the reachability check cannot find from Home, a MOC, or the
   handoff prompt: propose the hub or relation link from the Schema; the
   owner confirms structural links.

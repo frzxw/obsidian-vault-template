@@ -31,6 +31,15 @@ These mean the same thing on every note type:
 | `last-edited-by` | string | `agent-id` or `human`: whoever changed the note last. Updated on every material edit, by agents and noted for the owner. |
 | `verified` | list[string] | Who confirmed the note's facts (`human:<name>` or an agent ID). |
 | `review` | enum `pending` / `accepted` / `rejected` | Quarantine state for agent output awaiting the owner's check. |
+| `id` | string | Stable identifier assigned at creation, format `YYYYMMDD-<slug>`, unique across the vault. Never changes, even when the note is renamed; the old name goes to `aliases` instead. |
+| `summary` | string | One or two sentences: what this note is and when to use it. Written at creation and rewritten when the note changes materially, so an agent can triage without opening the body. |
+| `sensitivity` | enum `public` / `internal` / `private` / `secret` | Sharing gate. `public` may be quoted anywhere, `internal` stays inside the owner's tools, `private` stays in the vault, `secret` is referenced by title only. Absent means `private`. Only the owner may lower it. |
+| `source-type` | enum `human-stated` / `primary-source` / `web` / `agent-inference` / `imported` / `synthesized` | Where the content came from. Set at creation and never edited. On conflict, `human-stated` beats `agent-inference` and `synthesized`. |
+| `confidence` | enum `low` / `medium` / `high` | How far the note's claims can be trusted. `low` means corroborate before acting. Coarse on purpose; numeric scores are not used. |
+| `verified-at` | date `YYYY-MM-DD` | When the note's facts were last verified. Set whenever `verified` is set or changed. |
+| `superseded-by` | wikilink `[[Note]]` | The note that replaces this one. Written by whoever writes the replacement, in the same change. A superseded note is history: do not cite or act on it. |
+| `supersedes` | wikilink `[[Note]]` | The note this one replaces; the inverse of `superseded-by`. |
+| `valid-until` | date `YYYY-MM-DD` | Memory facts only: the fact is not safe to use after this date. Pairs with `valid-as-of` to form the validity window. |
 
 ## Note types
 

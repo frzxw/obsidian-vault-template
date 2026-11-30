@@ -1,5 +1,9 @@
 ---
 type: moc
+id: 20260101-moc-decisions
+summary: "Map of all decisions and ADRs."
+sensitivity: internal
+source-type: human-stated
 tags: [moc]
 ---
 

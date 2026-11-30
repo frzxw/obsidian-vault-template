@@ -2,6 +2,10 @@
 title: Example Project
 status: active
 type: project
+id: 20260101-example-project
+summary: "Example Project turns reading highlights into spaced review cards. The worked example of a project note and its tickets."
+sensitivity: private
+source-type: human-stated
 stack: [TypeScript, Cloudflare Workers]
 repo-url: https://github.com/example/example-project
 started: 2026-01-01

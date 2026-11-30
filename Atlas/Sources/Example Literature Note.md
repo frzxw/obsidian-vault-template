@@ -1,6 +1,11 @@
 ---
 title: Example Literature Note
 type: literature
+id: 20260102-example-literature-note
+summary: "Notes on a book about spaced review: the claims worth keeping and the ones to test. The source behind [[Example Evergreen Note]]."
+sensitivity: private
+source-type: primary-source
+confidence: medium
 source: Example book or article
 source-url: https://example.com/source
 authors: [Example Author]

@@ -1,5 +1,9 @@
 ---
 type: area
+id: 20260101-example-area
+summary: "The health area: the standard it maintains and how it is reviewed."
+sensitivity: private
+source-type: human-stated
 status: active
 created: 2026-01-01
 last-reviewed: 2026-01-01

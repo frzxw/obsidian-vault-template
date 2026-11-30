@@ -1,6 +1,10 @@
 ---
 title: Example Snippet
 type: snippet
+id: 20260103-example-snippet
+summary: "Reusable TypeScript snippet for debouncing input. Used by [[Example Project]]."
+sensitivity: internal
+source-type: web
 language: bash
 tags: [snippet]
 source: Example Project

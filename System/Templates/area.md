@@ -1,5 +1,9 @@
 ---
 type: area
+id: "<% tp.date.now('YYYYMMDD') %>-<% tp.file.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') %>"
+summary:
+sensitivity: private
+source-type:
 status: active
 created: "<% tp.date.now('YYYY-MM-DD') %>"
 last-reviewed: "<% tp.date.now('YYYY-MM-DD') %>"

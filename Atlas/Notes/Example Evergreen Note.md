@@ -1,5 +1,10 @@
 ---
 type: knowledge
+id: 20260102-example-evergreen-note
+summary: "Why spaced review beats re-reading, and when each one applies. Read before designing any review or learning feature."
+sensitivity: internal
+source-type: synthesized
+confidence: high
 kind: concept
 sources: ["[[Example Literature Note]]"]
 created: 2026-01-06

@@ -1,5 +1,10 @@
 ---
 type: memory
+id: 20260101-memory-index
+summary: "Index of the Memory files and what each one holds."
+sensitivity: internal
+source-type: human-stated
+confidence: high
 category: thread
 created: 2026-01-01
 updated: 2026-01-01

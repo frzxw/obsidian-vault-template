@@ -3,6 +3,10 @@ title: "<% tp.file.title %>"
 date: "<% tp.date.now('YYYY-MM-DD') %>"
 status: proposed
 type: adr
+id: "<% tp.date.now('YYYYMMDD') %>-<% tp.file.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') %>"
+summary:
+sensitivity: private
+source-type:
 project: "[[Project Name]]"
 tags: [adr]
 ---

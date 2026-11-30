@@ -1,5 +1,9 @@
 ---
 type: feature
+id: 20260102-example-feature
+summary: "Build the review queue for Example Project: the cards due today, in order."
+sensitivity: private
+source-type: human-stated
 status: Doing
 parent: "[[Example Project]]"
 project: "[[Example Project]]"

@@ -1,5 +1,9 @@
 ---
 type: log
+id: 20260101-example-log
+summary: "Resting heart rate readings, recorded daily. Read when reviewing the health area or its habits."
+sensitivity: private
+source-type: imported
 date: 2026-01-06
 category: health
 metric: resting heart rate

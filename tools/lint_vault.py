@@ -76,6 +76,13 @@ ENUMS = {
     ("task", "priority"): {"low", "medium", "high"},
 }
 
+# Judgment metadata enums, valid on every type (conventions section 6).
+GLOBAL_ENUMS = {
+    "sensitivity": {"public", "internal", "private", "secret"},
+    "confidence": {"low", "medium", "high"},
+    "source-type": {"human-stated", "primary-source", "web", "agent-inference", "imported", "synthesized"},
+}
+
 REQUIRED = {
     "project": ["status"],
     "goal": ["status"],
@@ -250,6 +257,12 @@ def main() -> int:
                         f"{rel}: {prop} '{props[prop]}' not in {sorted(allowed)} for type {ntype}"
                     )
 
+        for prop, allowed in GLOBAL_ENUMS.items():
+            if prop in props and props[prop] and props[prop] not in allowed:
+                errors.append(
+                    f"{rel}: {prop} '{props[prop]}' not in {sorted(allowed)}"
+                )
+
         if not rel.startswith(TEMPLATE_PREFIX):
             for req in REQUIRED.get(ntype, []):
                 if req not in props:
@@ -310,6 +323,25 @@ def main() -> int:
             errors.append(
                 f"{rel}: isolated note (type {props['type']} has no link to or from any note)"
             )
+
+    # Judgment metadata pairs and uniqueness (conventions section 6).
+    seen_ids: dict[str, str] = {}
+    for rel, (props, body, stem) in parsed.items():
+        if rel.startswith(TEMPLATE_PREFIX):
+            continue
+        nid = props.get("id")
+        if nid:
+            if nid in seen_ids:
+                errors.append(f"{rel}: duplicate id '{nid}' (also in {seen_ids[nid]})")
+            seen_ids[nid] = rel
+        if props.get("verified") and not props.get("verified-at"):
+            warnings.append(
+                f"{rel}: 'verified' is set but 'verified-at' is missing; record when it was verified"
+            )
+        if props.get("type") == "memory":
+            start, end = props.get("valid-as-of"), props.get("valid-until")
+            if start and end and end < start:
+                errors.append(f"{rel}: valid-until {end} is before valid-as-of {start}")
 
     # Provenance: an agent-written note names its model (conventions section 5).
     for rel, (props, body, stem) in parsed.items():

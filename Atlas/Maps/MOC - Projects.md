@@ -1,5 +1,9 @@
 ---
 type: moc
+id: 20260101-moc-projects
+summary: "Map of all projects, curated on top and complete below."
+sensitivity: internal
+source-type: human-stated
 tags: [moc]
 ---
 

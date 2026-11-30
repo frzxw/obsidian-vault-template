@@ -1,5 +1,9 @@
 ---
 type: moc
+id: 20260101-moc-topics
+summary: "Map of the knowledge layer: evergreen notes and reading."
+sensitivity: internal
+source-type: human-stated
 tags: [moc]
 ---
 

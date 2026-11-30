@@ -1,5 +1,10 @@
 ---
 type: memory
+id: 20260101-preferences
+summary: "How the owner wants agents to work: formats, defaults, and standing choices."
+sensitivity: private
+source-type: human-stated
+confidence: high
 category: preferences
 created: 2026-01-01
 updated: 2026-01-01
