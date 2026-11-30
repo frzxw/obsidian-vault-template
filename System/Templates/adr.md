@@ -19,10 +19,10 @@ tags: [adr]
 > What did we decide to do?
 
 ## Alternatives considered
-1. **Option A** — 
+1. **Option A**: 
    - Pros: 
    - Cons: 
-2. **Option B** — 
+2. **Option B**: 
    - Pros: 
    - Cons: 
 

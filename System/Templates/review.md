@@ -5,7 +5,7 @@ period: monthly
 tags: [review]
 ---
 
-# Review — <% tp.date.now("YYYY-MM-DD") %>
+# Review: <% tp.date.now("YYYY-MM-DD") %>
 
 ## What changed this period
 -

@@ -8,7 +8,7 @@ unit: bpm
 tags: []
 ---
 
-# Example Log — resting heart rate
+# Example Log: resting heart rate
 
 _Fictional example. One measured record per note, so Bases can chart and_
 _compare readings over time. Narrative belongs in the daily note; the number_

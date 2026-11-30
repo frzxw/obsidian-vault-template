@@ -6,31 +6,20 @@ tags: [daily]
 
 ## <% tp.date.now("dddd, MMMM D YYYY") %>
 
-## 🎯 Focus today
+## Focus today
+- (one to three lines; these are what the day is for)
 
-## 📝 Log
--
+## Log
+- **HH:MM** (session or event, what happened, links to the notes it touched)
 
-## 💻 Code / Commands
+## Done
+- [ ] (checked means finished, not merely started)
 
-## 🚧 Blockers
+## Blockers
+- (none, or the blocker and who can clear it)
 
-## ✅ Done
-- [ ]
+## Open loops
+- (anything left hanging, with the note or person who owns the next step)
 
-## ➡️ Tomorrow
--
-
-## 📌 Daily summary
-- Main objectives:
-- Side objectives:
-- Non-negotiable operational tasks:
-
-## 📡 Decisions / Signals
--
-
-## 🔁 Open loops
--
-
-## 🔗 Links
--
+## Tomorrow
+- (the first move of the next day, written while today is still clear)

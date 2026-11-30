@@ -5,7 +5,7 @@ period: weekly
 tags: [review]
 ---
 
-# Weekly Review — <% tp.date.now("YYYY-MM-DD") %>
+# Weekly Review: <% tp.date.now("YYYY-MM-DD") %>
 
 ## Clear
 - [ ] Inbox processed to zero (actionable? two minutes? project, waiting, someday, or reference?)
@@ -16,7 +16,7 @@ tags: [review]
 - [ ] Every active project holds at least one next action (status Next or Doing)
 - [ ] Waiting items chased; `waiting-on` still accurate
 - [ ] Decisions with a passed revisit-date checked
-- [ ] Someday ideas: promote, keep, or drop — none left unexamined
+- [ ] Someday ideas: promote, keep, or drop, none left unexamined
 - [ ] Calendar of the coming week scanned against goals
 
 ## Reflect

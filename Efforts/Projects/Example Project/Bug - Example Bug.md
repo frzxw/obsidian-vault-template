@@ -8,7 +8,7 @@ severity: medium
 tags: [bug]
 ---
 
-# Bug — Example Bug
+# Bug: Example Bug
 
 _Example bug note. One file per bug, linked from its project note._
 

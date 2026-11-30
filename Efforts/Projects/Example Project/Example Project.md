@@ -18,39 +18,37 @@ tags: [project]
 _Fictional example showing the shape of a project note. Delete this folder once_
 _your vault has its first real project, and register that project in [[MOC - Projects]]._
 
-## 📋 Overview
-> One-line summary of what this project is and why it exists.
+## Overview
+A small web service that turns reading highlights into spaced review cards.
 
-## 🎯 Goals
+## Goals
 - Ship a minimal working version by 2026-02-01.
 
-## 🛠️ Stack
+## Stack
 - TypeScript on Cloudflare Workers.
 
-## 📐 Architecture
-> Diagrams, key decisions, high-level structure. Link to ADRs below.
+## Architecture
+One Worker, one D1 database, no build step. Detail lives in [[ADR - Example Decision]].
 
-## 🏁 Milestones
+## Milestones
 - 2026-01-01: Started project
 
-## 🚀 Deployment
+## Deployment
 - Live URL:
-- Hosting:
+- Hosting: Cloudflare Workers
 - Env setup notes:
 
-## ✅ Tasks
-- [ ] Write the first feature ticket
+## Known issues / debt
+- [[Bug - Example Bug]] is open.
 
-## 🐛 Known issues / debt
--
-
-## 📓 Log
+## Log
 ### 2026-01-01
 - Started project
 
-## 🔗 Related
+## Related
+- Tickets: [[Example Feature]], [[Example Task]]
 - ADRs: [[ADR - Example Decision]]
-- Snippets used: none yet
-- Area:
+- Snippets used: [[example-snippet]]
+- Area: [[Example Area]]
 - Retros: none yet
 - Repo: https://github.com/example/example-project

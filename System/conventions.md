@@ -8,34 +8,35 @@ this file wins. ("Edit the rules → the agent's behaviour changes next session.
 
 This vault stores durable narrative knowledge in Obsidian-flavored Markdown for one
 owner, readable and writable by both the human and their AI agents. Code lives in git
-repos, runtime state lives in live systems, credentials live in a secrets manager —
+repos, runtime state lives in live systems, credentials live in a secrets manager,
 never here.
 
-## 2. Organization — ACE frame, PARA placement test
+## 2. Organization: ACE frame, PARA placement test
 
 Three top-level spaces answer three questions: what do I know, what time is it,
 what am I doing.
 
-- `Atlas/` — knowledge (space): `Notes/` (evergreen atomic notes), `Sources/`
+- `Atlas/`, knowledge (space): `Notes/` (evergreen atomic notes), `Sources/`
   (one note per source read), `Snippets/` (reusable code), `Logs/` (measured records:
   health, finance, training), `Maps/` (the MOCs), `People/`, `Decisions/`
   (business and cross-cutting decisions)
-- `Calendar/` — time: `Daily/`, `Weekly/`, `Monthly/`, `Quarterly/`, `Yearly/`
+- `Calendar/`, time: `Daily/`, `Weekly/`, `Monthly/`, `Quarterly/`, `Yearly/`
   (review notes, `YYYY-MM-DD.md` naming), `Handoffs/` (archived session handoffs)
-- `Efforts/` — action: `Goals/`, `Projects/` (one folder per project with a defined
+- `Efforts/`, action: `Goals/`, `Projects/` (one folder per project with a defined
   outcome and deadline), `Areas/` (ongoing responsibilities with no end date),
   `Habits/` (one note per habit definition)
-- `Inbox/` — unsorted captures; nothing lives here permanently
-- `Imports/` — machine-synced raw material (Readwise, Zotero, Web Clipper). Owned by
+- `Inbox/`, unsorted captures; nothing lives here permanently
+- `Imports/`, machine-synced raw material (Readwise, Zotero, Web Clipper). Owned by
   the sync tool, never hand-edited, never treated as curated knowledge
-- `Views/` — Obsidian Bases files (`.base`): the dashboards and boards. Views read
+- `Views/`, Obsidian Bases files (`.base`): the dashboards and boards. Views read
   frontmatter; they never store content of their own
-- `System/` — the vault machinery: this rulebook, `Schema.md`, `Tags.md` (the closed
-  tag registry), `Agents.md` (the agent registry), `Log.md` (append-only operations
+- `System/`, the vault machinery: this rulebook, `Schema.md`, `Tags.md` (the closed
+  tag registry), `Agents.md` (the agent registry), `Queries.md` (the query library),
+  `Log.md` (append-only operations
   log), `Memory/` (durable facts about the owner), `Templates/`
-- `Archive/` — completed or dormant material. Archive means "do not treat as current
+- `Archive/`, completed or dormant material. Archive means "do not treat as current
   truth," not "deleted"
-- `Attachments/` — images and binaries; excluded from indexes and lint
+- `Attachments/`, images and binaries; excluded from indexes and lint
 
 Inside Efforts, placement follows the PARA test: a note belongs to the most
 actionable home it qualifies for (a project before an area, an area before the Atlas).
@@ -47,18 +48,18 @@ Navigation layer: `Home.md` at the root (a Bases-embed dashboard), the MOCs in
 
 - The vault owns: plans, decisions, investigations, runbooks, dated findings.
 - Git repos own code and config. Live systems own runtime state.
-- The secrets manager owns credentials. **NEVER write secrets here** — no API keys, tokens,
+- The secrets manager owns credentials. **NEVER write secrets here**: no API keys, tokens,
   passwords, or private keys in any note.
 
 ## 4. Session-start protocol
 
 At the start of every Obsidian-related session, read in this order:
-1. `System/Memory/INDEX.md`, then only the Memory files the session actually needs —
+1. `System/Memory/INDEX.md`, then only the Memory files the session actually needs,
    never the whole folder by default.
-2. `NEXT SESSION PROMPT.md` — where the last session left off.
-3. The most recent file in `Calendar/Daily/` — what just happened.
+2. `NEXT SESSION PROMPT.md`, where the last session left off.
+3. The most recent file in `Calendar/Daily/`, what just happened.
 4. Any note in `Efforts/Projects/**` with `status: active` (project) or `status` in
-   (Doing, Next) (feature) modified in the last 7 days — what's currently warm.
+   (Doing, Next) (feature) modified in the last 7 days, what's currently warm.
 
 That's it. Do not read the whole vault. Do not read archived projects unless asked.
 If the relevant context isn't in those files, ask the user rather than guessing.
@@ -71,11 +72,11 @@ If the relevant context isn't in those files, ask the user rather than guessing.
   first; the agent waits for a yes.
 - **Anti-nag rule.** Surface inline only high-signal items; everything else rolls into the
   session-end sweep.
-- **Memory updates prefer Edit over Write.** Surgical changes, not full rewrites — preserve
+- **Memory updates prefer Edit over Write.** Surgical changes, not full rewrites, preserve
   the user's handwritten content.
-- **Daily log auto-on.** At session start add `## HH:MM — <summary>` + 2–4 bullets to today's
-  daily note; add an outcome line at the end. Skip purely informational sessions.
-- **Session-end promotion sweep.** "This session produced X, Y, Z. Want me to promote any —
+- **Daily log auto-on.** At session start add a timestamped entry with 2-4 bullets to today's
+  daily note Log section; add an outcome line at the end. Skip purely informational sessions.
+- **Session-end promotion sweep.** "This session produced X, Y, Z. Want me to promote any of them?
   X looks like a Resource, Y like a Decision?"
 - **Denormalize, then promote.** Capture fast inside the project; lift cross-cutting items
   to shared folders later.
@@ -88,31 +89,31 @@ If the relevant context isn't in those files, ask the user rather than guessing.
 ## 6. Note schemas
 
 - Every note the user cares about must have frontmatter matching one of the types in
-  [[Schema]]. `type` is the primary discriminator — exactly one per note.
+  [[Schema]]. `type` is the primary discriminator, exactly one per note.
 - Status is a frontmatter property, never a `#status/` tag.
 - Dates are ISO `YYYY-MM-DD`. Tags are lowercase and come only from `System/Tags.md`.
 - Templates in `System/Templates/` are authoritative: read the relevant template
   before creating a note and follow its frontmatter keys and `##` headings exactly.
 - New properties don't exist until they're documented in [[Schema]]. Never change the
-  meaning of an existing property — add a new one and migrate.
+  meaning of an existing property, add a new one and migrate.
 - One property name carries exactly one type across the whole vault. A name reused
   with a different type corrupts every Bases view that reads it.
-- **English only.** All note content — titles, bodies, headings, memory files — is
+- **English only.** All note content (titles, bodies, headings, memory files) is
   written in English, so every agent and every future reader works in one language.
   Quoted source material keeps its original language inside a quote block.
 - **Template first.** Every typed note starts from its template in
   `System/Templates/`. The template's frontmatter keys and `##` headings are a
   contract: never delete, rename, or reorder them. Add sections below, not instead.
 
-## 7. Board model — document-as-ticket
+## 7. Board model: document-as-ticket
 
 - A Feature note is a kanban card. `status`: Unplanned → Next → Doing → Waiting → Done.
 - Cards appear on `Views/Active Work.base` automatically; dragging a card writes
-  `status:` back — no agent action needed. A `Waiting` card records who or what it
+  `status:` back, no agent action needed. A `Waiting` card records who or what it
   waits on in `waiting-on`.
 - Default `status: Unplanned` unless the user signals readiness.
 - Subtasks are `- [ ]` / `- [x]` only, never tags. Anything that needs its own due
-  date, priority, or context becomes a `task` note instead of a checkbox — Bases
+  date, priority, or context becomes a `task` note instead of a checkbox, Bases
   cannot read checkboxes. Ideas never appear on the board.
 
 ## 8. Naming conventions
@@ -132,16 +133,16 @@ If the relevant context isn't in those files, ask the user rather than guessing.
 Use `[[wikilinks]]` for entities (projects, features, people, areas, goals). Use
 `#tags` for cross-cutting concerns, only from the closed registry in `System/Tags.md`.
 Rule of thumb: if it's a thing, wikilink. If it's a quality of a thing, tag. Don't add
-tags or wikilinks that aren't justified — sparse beats noisy.
+tags or wikilinks that aren't justified, sparse beats noisy.
 
-Links go in the note **body**, never only in frontmatter — YAML backlinks are invisible
+Links go in the note **body**, never only in frontmatter, YAML backlinks are invisible
 to the graph. Rename and move notes inside Obsidian so links update automatically.
 
 **Graph standard.** The graph view is a primary navigation surface, so it is kept
 clean by rule: every content note links to at least one entity (its project, area,
 goal, or a related note) and is linked back to or registered in the nearest MOC.
 An isolated note is a defect, not a style choice. Graph color groups are defined
-once in `.obsidian/graph.json`, keyed by `type` — do not restyle the graph locally.
+once in `.obsidian/graph.json`, keyed by `type`, do not restyle the graph locally.
 
 ## 10. MOC maintenance
 
@@ -149,6 +150,12 @@ MOCs live in `Atlas/Maps/` and stay thin: a short curated section on top, an emb
 Bases view below, never a hand-maintained exhaustive list that duplicates what a
 filtered view already shows. When creating a note that changes navigation, update the
 nearest MOC's curated section.
+
+Retrieval runs through `System/Queries.md`, the query library. Agents answer
+questions about the vault from its Dataview queries (with core search embeds as
+the no-plugin fallback), not by crawling folders. Bases views in `Views/` are
+for display; queries are for retrieval; MOCs are for orientation. A question
+asked twice earns a named query in the library.
 
 ## 11. Hard nos
 
@@ -158,7 +165,7 @@ nearest MOC's curated section.
 - Don't bulk-edit notes without showing a diff/summary first.
 - Don't add plugins or change `.obsidian/` settings.
 - Don't `Write` over an existing note when `Edit` would do.
-- Don't add `#status/*` tags — status is a frontmatter property, never a tag.
+- Don't add `#status/*` tags, status is a frontmatter property, never a tag.
 - On a sync/merge conflict: STOP and notify the human. Never auto-merge.
 - Never delete user content without explicit confirmation.
 
@@ -167,7 +174,7 @@ nearest MOC's curated section.
 Rules that keep multiple agents from corrupting each other's work:
 
 - **Search before create.** Before writing a new note, search existing titles,
-  aliases, and key terms. If the note already exists, edit it or link to it —
+  aliases, and key terms. If the note already exists, edit it or link to it,
   never create a near-duplicate under a slightly different name.
 - **Supersede, never delete.** A fact or decision that stops being true gets
   `status: superseded` and a link to its replacement. History is part of the
@@ -194,7 +201,7 @@ Rules that keep multiple agents from corrupting each other's work:
   actionable? Can it be done in two minutes? Does it belong to a project, wait on
   someone, belong on the someday list (`status: someday` on the idea), or is it
   reference? Anything left after two days is processed or deleted at the weekly
-  review — fleeting notes do not age in place.
+  review, fleeting notes do not age in place.
 - **Review ladder.** Weekly review follows the template in `System/Templates/`
   (clear inboxes, every active project holds a next action, chase Waiting items,
   scan the coming calendar, revisit someday). Monthly, quarterly, and annual

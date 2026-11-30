@@ -3,7 +3,7 @@ type: moc
 tags: [moc]
 ---
 
-# MOC — Sessions
+# MOC: Sessions
 
 Chronological session log, newest first. The live handoff between sessions is
 [[NEXT SESSION PROMPT]]; finished handoffs are archived in `Calendar/Handoffs/`.

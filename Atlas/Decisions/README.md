@@ -1,4 +1,4 @@
-# Decisions — about this folder
+# Decisions: about this folder
 
 This folder holds business and cross-cutting decisions, one file per decision,
 named `YYYY-MM-DD <slug>.md` with `type: decision` per [[Schema]].

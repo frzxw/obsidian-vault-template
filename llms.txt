@@ -12,7 +12,8 @@ review notes, Handoffs). Efforts/ holds action (Goals, Projects, Areas, Habits);
 feature notes are kanban tickets on Views/Active Work.base. Inbox/ holds raw
 captures, Imports/ holds read-only machine-synced material, System/ holds the
 rulebook, schema, tag registry, agent registry, operations log, memory, and
-templates. Archive/ holds dormant material. Attachments/ holds binaries.
+templates, plus Queries.md, the Dataview query library agents use to read the
+vault fast. Archive/ holds dormant material. Attachments/ holds binaries.
 
 Every note has exactly one type from the closed schema in System/Schema.md.
 Templates in System/Templates/ define each note type's shape. Tags come only

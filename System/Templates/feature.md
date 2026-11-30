@@ -9,7 +9,7 @@ tags: []
 
 # <% tp.file.title %>
 
-<Description / context — like a Linear issue body.>
+(What should exist when this ticket is done, and why it matters.)
 
 ## Subtasks
 - [ ] acceptance criterion / sub-step 1

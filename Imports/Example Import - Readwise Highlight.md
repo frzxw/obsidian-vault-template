@@ -1,4 +1,4 @@
-# Example Import — Readwise Highlight
+# Example Import: Readwise Highlight
 
 _Example of machine-synced material. Files in `Imports/` are owned by the sync_
 _tool (Readwise, Zotero, Web Clipper): never hand-edit them, never treat them_

@@ -12,7 +12,7 @@ Every agent that writes to this vault registers here before its first write
 | Agent ID | Who | Typical work | First registered |
 |---|---|---|---|
 | `human:owner` | The vault owner | Everything | 2026-01-01 |
-| `agent:example` | Example entry — replace with your agent (e.g. `agent:Muse`) | Notes, planning, reviews | 2026-01-01 |
+| `agent:example` | Example entry, replace with your agent (e.g. `agent:Muse`) | Notes, planning, reviews | 2026-01-01 |
 
 ## Rules
 

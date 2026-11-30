@@ -3,13 +3,13 @@ type: knowledge
 tags: [meta, schema]
 ---
 
-# Schema — frontmatter reference
+# Schema: frontmatter reference
 
 The single source of truth for every frontmatter property in this vault.
 `type` is the primary discriminator used by every dashboard and board.
 
 > Discipline: a property does not exist until it is documented here.
-> Never change the meaning of an existing property — add a new one and migrate.
+> Never change the meaning of an existing property, add a new one and migrate.
 > One property name carries exactly one value type across the whole vault;
 > a name reused with a different type breaks every Bases view that reads it.
 
@@ -32,7 +32,7 @@ These mean the same thing on every note type:
 
 ## Note types
 
-| Type | File location pattern | Properties (name: value type — allowed values) |
+| Type | File location pattern | Properties (name: value type, allowed values) |
 |---|---|---|
 | `project` | `Efforts/Projects/<P>/<P>.md` | `title`: string · `status`: enum `active`/`dormant`/`archived` · `stack`: list[string] · `repo-url`: string (url) · `goal`: wikilink `[[Goal]]` · `started`: date · `deadline`: date · `last-reviewed`: date · `last-dependency-check`: date · `client-work`: bool · `tags`: list, e.g. `[project]` |
 | `goal` | `Efforts/Goals/<Goal>.md` | `title`: string · `status`: enum `active`/`achieved`/`dropped`/`someday` · `target-date`: date · `measure`: string (how success is counted) · `area`: wikilink `[[Area]]` · `tags`: list |

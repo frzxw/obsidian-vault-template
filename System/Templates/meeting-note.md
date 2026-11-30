@@ -21,11 +21,5 @@ tags: [meeting]
 ## Action items
 - [ ]
 
-## Commitments
--
-
-## Preferences captured
--
-
 ## Related
 - Project: 

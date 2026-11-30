@@ -19,21 +19,21 @@ _Example of finished material. Archiving keeps the record readable without_
 _letting it pose as current truth: the note keeps its full shape, its status_
 _becomes `archived`, and it moves here. Its successor is [[Example Project]]._
 
-## 📋 Overview
+## Overview
 > A small project that ran in late 2025 and ended on schedule.
 
-## 🎯 Goals
+## Goals
 - Prove the workflow end to end. Done.
 
-## 🛠️ Stack
+## Stack
 - Markdown only.
 
-## 📐 Architecture
+## Architecture
 > One folder, no moving parts. Deliberately boring.
 
-## 🏁 Milestones
+## Milestones
 - 2025-09-01: Started project
 - 2025-12-15: Closed and archived with its retro
 
-## 🔗 Related
+## Related
 - Successor: [[Example Project]]

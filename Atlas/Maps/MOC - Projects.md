@@ -3,14 +3,14 @@ type: moc
 tags: [moc]
 ---
 
-# MOC — Projects
+# MOC: Projects
 
 Every project, curated by hand on top and complete below. Active projects live in
 `Efforts/Projects/`; finished or dormant ones move to `Archive/` with
 `status: archived`.
 
 ## Active
-- [[Example Project]] — a fictional example showing the shape of a project note and its tickets.
+- [[Example Project]], a fictional example showing the shape of a project note and its tickets.
 
 ## Planned / dormant
 - _(empty)_

@@ -7,7 +7,7 @@ revisit-date: 2026-07-01
 tags: [decisions]
 ---
 
-# Example decision — adopt this vault structure
+# Example decision: adopt this vault structure
 
 _Fictional example. Replace it with your first real decision, then register it in [[MOC - Decisions]]._
 

@@ -15,46 +15,43 @@ tags: [project]
 
 # <% tp.file.title %>
 
-## 📋 Overview
-> One-line summary of what this project is and why it exists.
+## Overview
+(One or two sentences: what this project is and why it exists.)
 
-## 🎯 Goals
--
+## Goals
+- (the outcome this project owes, in plain terms)
 
-## 🛠️ Stack
--
+## Stack
+- (languages, services, and tools the project depends on)
 
-## 📐 Architecture
-> Diagrams, key decisions, high-level structure. Link to ADRs below.
+## Architecture
+(Key structure and decisions, briefly. Detail lives in the ADRs in this folder.)
 
-## 🏁 Milestones
-> Real dates for real checkpoints — MVP shipped, first demo, launched, paused, archived.
+## Milestones
 - <% tp.date.now("YYYY-MM-DD") %>: Started project
+- (real dates for real checkpoints: MVP shipped, first demo, launched, paused, archived)
 
-## 🚀 Deployment
+## Deployment
 - Live URL:
 - Hosting:
 - Env setup notes:
 
-## 🤝 Client context
-> Only fill this in if `client-work: true` above. Scope agreed, what actually got delivered,
-> how communication/timeline went. No financial specifics — just workflow patterns worth
-> remembering for pricing/scoping the next one.
+## Client context
+(Fill this in only when `client-work: true`. Scope agreed, what was delivered,
+how communication and timing went. No financial specifics; record the workflow
+patterns worth remembering for the next engagement.)
+
+## Known issues / debt
 -
 
-## ✅ Tasks
-- [ ]
-
-## 🐛 Known issues / debt
--
-
-## 📓 Log
+## Log
 ### <% tp.date.now("YYYY-MM-DD") %>
 - Started project
 
-## 🔗 Related
+## Related
+- Tickets: the feature and task notes in this folder, shown on [[Views/Active Work.base]]
 - ADRs: none yet
 - Snippets used: none yet
-- Area: 
+- Area:
 - Retros: none yet
-- Repo: 
+- Repo:
