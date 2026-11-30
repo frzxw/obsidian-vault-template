@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Obsidian Bases documentation
+    url: https://help.obsidian.md/bases
+    about: Check view syntax against the official Bases docs first.
+  - name: Obsidian Templater documentation
+    url: https://silentvoid13.github.io/Templater/
+    about: Template syntax questions are answered in the Templater docs.

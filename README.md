@@ -1,0 +1,77 @@
+# Obsidian Vault Template — Agent-Managed Second Brain
+
+An Obsidian vault template designed from the start to be managed jointly by a human and AI agents. The structure, frontmatter schema, and operating rules are written explicitly inside the vault itself, so any agent that walks in can start working without a verbal briefing.
+
+Built for a single owner who uses several AI agents (Muse, GPT, Gemini, Grok, Hermes, and similar) to capture, plan, and remember across sessions.
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Obsidian](https://img.shields.io/badge/Obsidian-1.14%2B-purple.svg)
+
+## Why this exists
+
+Most vault templates organize notes for a human reader. This one also organizes them for the agents who will read and write the vault every day:
+
+- **Rules live in the vault.** `System/conventions.md` is the single source of truth for layout, capture, board flow, and agent behavior. `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` at the root are thin bridges that point every major agent CLI at the same rulebook.
+- **A closed schema.** 22 note types with documented properties in `System/Schema.md`. One property name always carries one value type, so dashboards never break silently.
+- **Views, not queries.** All dashboards are native Obsidian Bases files in `Views/`. No Dataview dependency; the kanban board uses the native Bases kanban layout and dragging a card writes its status back to frontmatter.
+- **Multi-agent safety.** An agent registry (`System/Agents.md`), an append-only operations log (`System/Log.md`), provenance properties (`generated`, `verified`, `review`), and a search-before-create write contract keep several agents from corrupting each other's work.
+- **Checked by tooling.** A Python linter validates frontmatter against the schema, closed vocabularies, and secret patterns. It runs locally, as a pre-commit hook, and in GitHub Actions.
+
+## Quick start
+
+1. Click **Use this template** on GitHub, or clone this repo and delete the `.git` folder to start fresh.
+2. Open the folder as a vault in Obsidian (1.14 or newer, so the Bases kanban layout works).
+3. Enable the Templater community plugin when prompted; the shipped `.obsidian/` config already points it at `System/Templates/`.
+4. Fill in `System/Memory/about-the-owner.md` with durable facts about yourself.
+5. Delete the `Example Project` folder once your first real project exists, and capture your first note into `Inbox/`.
+
+## Structure
+
+```text
+Atlas/       Knowledge: Notes, Sources, Snippets, Logs, Maps (MOCs), People, Decisions
+Calendar/    Time: Daily, Weekly, Monthly, Quarterly, Yearly reviews, Handoffs
+Efforts/     Action: Goals, Projects, Areas, Habits
+Inbox/       Raw captures, processed to zero weekly
+Imports/     Read-only machine-synced material (Readwise, Zotero, Web Clipper)
+Views/       Obsidian Bases dashboards and the kanban board
+System/      conventions.md, Schema.md, Tags.md, Agents.md, Log.md, Memory/, Templates/
+Archive/     Dormant material, kept but not treated as current truth
+Attachments/ Images and binaries
+```
+
+Folders carry no numeric prefixes. Order comes from the names themselves and from the bookmarks shipped in `.obsidian/bookmarks.json`, which pin Home, the board, the handoff file, and the Memory index.
+
+## How agents work in this vault
+
+1. At session start an agent reads `System/conventions.md`, the Memory index, `NEXT SESSION PROMPT.md`, and the latest daily note. Nothing else by default.
+2. Captures land in `Inbox/` with a timestamped file name. Filing elsewhere is proposed, never silent.
+3. Feature notes are kanban tickets. Their `status` property drives `Views/Active Work.base`.
+4. Anything that needs its own due date or priority becomes a `task` note, because Bases cannot read checkboxes.
+5. At session end the agent archives its handoff to `Calendar/Handoffs/`, rewrites `NEXT SESSION PROMPT.md`, and appends its writes to `System/Log.md`.
+
+## Included tooling
+
+- `tools/lint_vault.py` — schema, vocabulary, orphan, and secret checks. Run `python3 tools/lint_vault.py` from the vault root.
+- `.github/workflows/vault-lint.yml` — the same checks on every push and pull request.
+- `.gitleaks.toml` and `.pre-commit-config.yaml` — secret scanning before a commit lands.
+- 20 Templater templates covering every note type, including a weekly review checklist.
+
+## Customizing
+
+- Add a note type: document it in `System/Schema.md` first, add a template, then use it. The schema is append-only; never change the meaning of an existing property.
+- Add a tag: register it in `System/Tags.md` first. Tags are a closed vocabulary on purpose.
+- Change the rules: edit `System/conventions.md`. Agent behavior changes next session, because every agent reads it first.
+
+## Requirements
+
+- Obsidian 1.14 or newer (Bases is a core plugin; the kanban layout needs 1.14).
+- Templater community plugin (the only required community plugin).
+- Optional: git for history and backup, Python 3 for the linter.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the [Code of Conduct](.github/CODE_OF_CONDUCT.md). Changes to the schema or conventions should explain the problem they solve; structural changes go through a pull request.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,6 @@
+# The schema and the rulebook are the vault's constitution; changes there
+# always need the owner's review.
+* @frzxw
+/System/Schema.md @frzxw
+/System/conventions.md @frzxw
+/System/Tags.md @frzxw
