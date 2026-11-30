@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   graph standard that forbids isolated content notes.
 - Linter checks for language, template headings, and graph connectivity.
 - `.obsidian/graph.json` with color groups per note type.
+- One-prompt installation: the README carries a copy-paste prompt and
+  `.agents/INSTALL.md` carries the playbook behind it (three setup
+  questions, per-host skill install, per-host scheduler install for all
+  routines, verification, and a fixed report format).
 - `.agents/` toolkit for autonomous upkeep: seven Agent Skills, a four-role
   agent roster, and a scheduler ruleset (ten timed routines plus the
   session-end handoff) with install notes per agent platform.

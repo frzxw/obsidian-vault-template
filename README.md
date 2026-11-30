@@ -20,13 +20,38 @@ Most vault templates organize notes for a human reader. This one also organizes 
 - **Autonomous upkeep, ready to install.** `.agents/` ships seven Agent Skills (session, capture, daily, review, organize, memory, lint), a four-role roster, and a scheduler ruleset with ten routines. An AI that clones the repo can register itself, install the routines into its own scheduler, and keep the vault filled and organized between sessions, under the same write contract and lint gate as interactive work.
 - **Examples everywhere.** Every folder ships with a filled, fictional example, from daily notes and weekly reviews to handoffs, imports, and an archived project, so the expected shape of each note is visible before you write your first one.
 
-## Quick start
+## Install
 
-1. Click **Use this template** on GitHub, or clone this repo and delete the `.git` folder to start fresh.
-2. Open the folder as a vault in Obsidian (1.14 or newer, so the Bases kanban layout works).
-3. Enable the Templater community plugin when prompted; the shipped `.obsidian/` config already points it at `System/Templates/`.
-4. Fill in `System/Memory/about-the-owner.md` with durable facts about yourself.
-5. Delete the `Example Project` folder once your first real project exists, and capture your first note into `Inbox/`.
+The fast path is one prompt. Open your AI coding agent (Claude Code,
+Codex, Gemini CLI, or any agent that can read files and run commands),
+paste the prompt below, and answer three short questions. The agent
+clones the template, registers itself, installs the seven upkeep
+skills, schedules all ten routines on its own host, runs the linter,
+and creates your first daily note.
+
+```text
+Set up my Obsidian vault from the obsidian-vault-template.
+
+1. If the current folder is not that template yet, clone
+   https://github.com/frzxw/obsidian-vault-template into a folder I
+   confirm (default: ~/obsidian-vault) and work inside it.
+2. Follow .agents/INSTALL.md in the repo exactly. It covers
+   registration, the three setup questions, skill installation for
+   your host, scheduler installation for every routine in
+   .agents/scheduler/routines.yaml, and verification.
+3. Ask me only the questions INSTALL.md lists. Decide everything
+   else from the repo's own rules (AGENTS.md and
+   System/conventions.md).
+4. Finish with the report format at the end of INSTALL.md: what was
+   installed, which routines are scheduled at what times, and
+   anything that needs my decision.
+```
+
+Prefer to do it by hand? Click **Use this template** on GitHub (or
+clone and delete the `.git` folder), open the folder as a vault in
+Obsidian 1.14 or newer, enable Templater when prompted, fill in
+`System/Memory/about-the-owner.md`, and delete the `Example Project`
+folder once your first real project exists.
 
 ## Structure
 

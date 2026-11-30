@@ -28,6 +28,10 @@ commit when the tree changed.
 
 ## Contents
 
+- `INSTALL.md`: the install playbook. The prompt in the vault README
+  points the agent here; it covers registration, the three setup
+  questions, skill installation, and scheduler installation.
+
 - `agents.md`: the four upkeep roles and who does what.
 - `skills/`: seven skills covering sessions, capture, the daily note,
   reviews, organization, memory, and lint.
