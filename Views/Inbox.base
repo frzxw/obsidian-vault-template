@@ -1,0 +1,14 @@
+# Inbox: raw captures waiting for the weekly processing pass (conventions section 13).
+filters:
+  and:
+    - file.inFolder("Inbox")
+views:
+  - type: table
+    name: Unprocessed captures
+    order:
+      - file.name
+      - status
+      - created
+    sort:
+      - property: file.ctime
+        direction: ASC

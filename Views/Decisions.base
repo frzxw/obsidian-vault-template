@@ -1,0 +1,30 @@
+# Decisions: business decisions from Atlas/Decisions plus project ADRs.
+# The Revisit view surfaces decisions whose revisit-date has arrived.
+filters:
+  or:
+    - type == "decision"
+    - type == "adr"
+views:
+  - type: table
+    name: All decisions
+    order:
+      - file.name
+      - date
+      - status
+      - owner
+      - revisit-date
+      - project
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Revisit due
+    filters:
+      and:
+        - type == "decision"
+        - revisit-date <= today()
+    order:
+      - file.name
+      - date
+      - owner
+      - revisit-date

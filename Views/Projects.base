@@ -1,0 +1,25 @@
+# Projects: every project note with its goal, deadline, and review freshness.
+filters:
+  and:
+    - type == "project"
+views:
+  - type: table
+    name: Projects
+    order:
+      - file.name
+      - status
+      - goal
+      - deadline
+      - last-reviewed
+      - last-dependency-check
+    sort:
+      - property: status
+        direction: ASC
+      - property: deadline
+        direction: ASC
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - status
+      - deadline

@@ -1,0 +1,24 @@
+# Goals: the direction layer. Achieved and dropped goals stay visible for reviews.
+filters:
+  and:
+    - type == "goal"
+views:
+  - type: table
+    name: Goals
+    order:
+      - file.name
+      - status
+      - target-date
+      - measure
+      - area
+    sort:
+      - property: status
+        direction: ASC
+      - property: target-date
+        direction: ASC
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - status
+      - target-date

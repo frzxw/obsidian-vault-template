@@ -1,0 +1,34 @@
+# Active Work: the vault-wide kanban board (Obsidian Bases, native kanban layout).
+# Cards are feature notes; dragging a card writes its status back to frontmatter.
+# If the Bases syntax ever shifts, rebuild the view in the UI and keep these filters.
+filters:
+  and:
+    - type == "feature"
+    - '!file.inFolder("Archive")'
+    - '!file.inFolder("System")'
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Unplanned
+      - Next
+      - Doing
+      - Waiting
+      - Done
+    order:
+      - file.name
+      - project
+      - due
+      - priority
+  - type: table
+    name: All features
+    order:
+      - file.name
+      - status
+      - project
+      - due
+      - priority
+      - waiting-on
