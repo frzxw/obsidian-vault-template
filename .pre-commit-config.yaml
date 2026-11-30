@@ -1,0 +1,14 @@
+# Local enforcement for the vault rules: no secrets, valid schema.
+# Install with: pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: vault-lint
+        name: Vault schema lint
+        entry: python3 tools/lint_vault.py
+        language: system
+        pass_filenames: false

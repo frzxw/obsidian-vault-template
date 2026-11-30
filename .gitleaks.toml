@@ -1,0 +1,15 @@
+title = "Vault gitleaks configuration"
+# Extends the default rule set. The vault must never contain credentials
+# (System/conventions.md section 3); this scan is the enforcement layer.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template placeholders and fictional examples"
+regexes = [
+  '''example\.com''',
+  '''example-[a-z-]+''',
+]
+paths = [
+  '''System/Templates/.*''',
+]
