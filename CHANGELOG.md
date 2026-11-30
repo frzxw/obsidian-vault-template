@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   graph standard that forbids isolated content notes.
 - Linter checks for language, template headings, and graph connectivity.
 - `.obsidian/graph.json` with color groups per note type.
+- `.agents/` toolkit for autonomous upkeep: seven Agent Skills, a four-role
+  agent roster, and a scheduler ruleset (ten timed routines plus the
+  session-end handoff) with install notes per agent platform.
+- Query layer for agents: `System/Queries.md` with named Dataview queries for
+  work state, direction, people, reading, and hygiene, plus core search embeds
+  as the no-plugin fallback. Dataview is a shipped plugin again, as the
+  retrieval engine; dashboards stay on Bases.
 - Filled fictional examples in every folder: daily note, weekly, monthly,
   quarterly, and annual reviews, a session handoff, a machine import, an
   archived project, and an example attachment. No folder ships empty.

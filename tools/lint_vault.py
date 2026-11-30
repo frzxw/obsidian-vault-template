@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-SKIP_PREFIXES = (".git/", ".github/", ".obsidian/", "Attachments/")
+SKIP_PREFIXES = (".git/", ".github/", ".obsidian/", ".agents/", "Attachments/")
 SKIP_FILES = {
     "README.md",
     "CHANGELOG.md",

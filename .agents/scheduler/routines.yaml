@@ -1,0 +1,99 @@
+# Routine definitions for the autonomous upkeep of this vault.
+# The vault cannot schedule anything by itself. An agent host reads this
+# file once (see routines.md) and installs each routine into its own
+# scheduler. Times are the owner's local time; the host resolves the
+# timezone. Cron uses the standard five-field format.
+#
+# Every routine follows the shared contract in routines.md: idempotent,
+# lint-gated commits, one log line per run, stop on conflict, and no
+# destructive action ever.
+
+routines:
+  - id: daily-note-open
+    role: keeper
+    skill: vault-daily
+    cron: "0 6 * * *"
+    summary: Create today's daily note and draft its Focus lines.
+    outputs:
+      - "Calendar/Daily/YYYY-MM-DD.md for today, if missing"
+
+  - id: daily-note-close
+    role: keeper
+    skill: vault-daily
+    cron: "30 21 * * *"
+    summary: "Close the daily note: Done, Log, open loops, Tomorrow line."
+    outputs:
+      - "Today's daily note completed"
+
+  - id: inbox-triage
+    role: keeper
+    skill: vault-capture
+    cron: "0 8 * * *"
+    summary: Process Inbox captures older than two days; propose the rest.
+    outputs:
+      - "Captures promoted, marked someday, or listed for the owner"
+
+  - id: lint-patrol
+    role: librarian
+    skill: vault-lint
+    cron: "15 7 * * *"
+    summary: Run the linter, fix mechanical findings, check git status.
+    outputs:
+      - "One line in System/Log.md with error and warning counts"
+
+  - id: weekly-review
+    role: reviewer
+    skill: vault-review
+    cron: "0 19 * * 0"
+    summary: Run the weekly review and write it to Calendar/Weekly/.
+    outputs:
+      - "A filled weekly review note"
+      - "NEXT SESSION PROMPT.md rewritten from the review"
+
+  - id: monthly-review
+    role: reviewer
+    skill: vault-review
+    cron: "0 20 1 * *"
+    summary: Write the monthly review for the month that just ended.
+    outputs:
+      - "A filled monthly review note dated the month's last day"
+
+  - id: quarterly-review
+    role: reviewer
+    skill: vault-review
+    cron: "0 20 1 1,4,7,10 *"
+    summary: Write the quarterly review for the quarter that just ended.
+    outputs:
+      - "A filled quarterly review note dated the quarter's last day"
+
+  - id: annual-review
+    role: reviewer
+    skill: vault-review
+    cron: "0 20 2 1 *"
+    summary: Write the annual review for the year that just ended.
+    outputs:
+      - "A filled annual review note dated 31 December"
+
+  - id: decision-revisit-scan
+    role: reviewer
+    skill: vault-review
+    cron: "0 9 1 * *"
+    summary: List decisions whose revisit-date has passed in today's daily note.
+    outputs:
+      - "A revisit list in the daily note Log, or nothing when none are due"
+
+  - id: memory-refresh
+    role: curator
+    skill: vault-memory
+    cron: "30 19 * * 0"
+    summary: Re-confirm or flag Memory facts older than 90 days. Runs with the weekly review.
+    outputs:
+      - "valid-as-of updated on re-confirmed facts"
+      - "Stale facts listed in the weekly review"
+
+event_routines:
+  - id: session-handoff
+    role: keeper
+    skill: vault-session
+    trigger: "End of any interactive session that wrote to the vault"
+    summary: Promotion sweep, handoff file, NEXT SESSION PROMPT rewrite, log, lint, commit.
