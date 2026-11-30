@@ -16,6 +16,8 @@ Most vault templates organize notes for a human reader. This one also organizes 
 - **Views, not queries.** All dashboards are native Obsidian Bases files in `Views/`. No Dataview dependency; the kanban board uses the native Bases kanban layout and dragging a card writes its status back to frontmatter.
 - **Multi-agent safety.** An agent registry (`System/Agents.md`), an append-only operations log (`System/Log.md`), provenance properties (`generated`, `verified`, `review`), and a search-before-create write contract keep several agents from corrupting each other's work.
 - **Checked by tooling.** A Python linter validates frontmatter against the schema, closed vocabularies, and secret patterns. It runs locally, as a pre-commit hook, and in GitHub Actions.
+- **Standardized, and the standard is enforced.** All content is written in English, every typed note starts from its template and keeps the template's headings, tags come from a closed registry, and every content note must link into the graph. The linter fails on any of these, and the graph view ships with color groups per note type (`.obsidian/graph.json`), so a well-formed vault is also a readable graph.
+- **Examples everywhere.** Every folder ships with a filled, fictional example, from daily notes and weekly reviews to handoffs, imports, and an archived project, so the expected shape of each note is visible before you write your first one.
 
 ## Quick start
 

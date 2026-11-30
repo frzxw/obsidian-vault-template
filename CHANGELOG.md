@@ -4,6 +4,18 @@ All notable changes to this template are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Standardization rules with mechanical enforcement (conventions section 15):
+  English-only content, template-first creation with heading contracts, and a
+  graph standard that forbids isolated content notes.
+- Linter checks for language, template headings, and graph connectivity.
+- `.obsidian/graph.json` with color groups per note type.
+- Filled fictional examples in every folder: daily note, weekly, monthly,
+  quarterly, and annual reviews, a session handoff, a machine import, an
+  archived project, and an example attachment. No folder ships empty.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
