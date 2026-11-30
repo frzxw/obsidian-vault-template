@@ -47,6 +47,7 @@ One Worker, one D1 database, no build step. Detail lives in [[ADR - Example Deci
 
 ## Related
 - Tickets: [[Example Feature]], [[Example Task]]
+- Meetings: [[2026-01-05 Example Meeting]]
 - ADRs: [[ADR - Example Decision]]
 - Snippets used: [[example-snippet]]
 - Area: [[Example Area]]

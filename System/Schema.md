@@ -26,7 +26,9 @@ These mean the same thing on every note type:
 | `created` | date `YYYY-MM-DD` | When the note was created. |
 | `updated` | date `YYYY-MM-DD` | When the note last changed materially. |
 | `project` | wikilink `[[Project]]` | The top-level project the note belongs to. Always a wikilink, never a plain string. |
-| `generated` | string | Provenance for agent-written notes: `agent-id` from `System/Agents.md` plus ISO timestamp. |
+| `generated` | string | Provenance for agent-written notes: `agent-id` from `System/Agents.md` plus ISO timestamp. Set once, at creation. |
+| `model` | string | The model that wrote the note, as the model identifies itself (for example `claude-sonnet-4-5`). Set alongside `generated`; the pair is the authorship record. |
+| `last-edited-by` | string | `agent-id` or `human`: whoever changed the note last. Updated on every material edit, by agents and noted for the owner. |
 | `verified` | list[string] | Who confirmed the note's facts (`human:<name>` or an agent ID). |
 | `review` | enum `pending` / `accepted` / `rejected` | Quarantine state for agent output awaiting the owner's check. |
 
@@ -64,3 +66,25 @@ These mean the same thing on every note type:
 - Time-bound types carry their anchor date in the file name.
 - Every Templater `<% … %>` value inside frontmatter must be quoted.
 - A property listed as a wikilink is written as `"[[Name]]"` in YAML, quoted.
+
+## Relations: what each type links to
+
+Frontmatter carries the `project` link. The body carries the rest. A note
+is integrated when it holds its type's relations:
+
+| Type | Links to |
+|---|---|
+| `project` | Its `goal`, its `area`, related projects |
+| `feature` / `task` / `bug` | Its project (property), plus a related ticket, person, or decision when one exists |
+| `goal` | Its `area`, the projects that serve it |
+| `area` | The goals and projects under it |
+| `habit` | The goal or area it supports |
+| `decision` / `adr` | The projects or areas it affects; the decision it supersedes, when any |
+| `person` | A project, decision, or meeting they are part of |
+| `literature` | The knowledge note it feeds; its source in `sources` |
+| `knowledge` | Another knowledge note, a MOC, or the project it informs |
+| `snippet` | The project that uses it |
+| `log` | The area or habit it measures |
+| `daily` / `review` | The notes the period touched, linked from the Log and summary |
+| `memory` | Registered in `System/Memory/INDEX.md`; body links to the notes that support the fact |
+| `moc` / `dashboard` | Hubs: they link out to everything in their scope |

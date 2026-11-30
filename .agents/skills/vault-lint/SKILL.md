@@ -32,6 +32,11 @@ options:
   registered one, or drop it).
 - An unknown type or a new property (a schema change is the owner's
   call).
+- A note with `generated` but no `model`: report it. Never guess which
+  model wrote a note after the fact.
+- A note the reachability check cannot find from Home, a MOC, or the
+  handoff prompt: propose the hub or relation link from the Schema; the
+  owner confirms structural links.
 - A note that reads as machine-generated filler: flag it. Rewriting the
   owner's prose is not a lint fix.
 - A possible secret: stop, do not print the value, and tell the owner

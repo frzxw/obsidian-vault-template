@@ -32,7 +32,7 @@ tags: [dashboard]
 
 ## Navigate
 
-- [[MOC - Projects]] · [[MOC - Decisions]] · [[MOC - Sessions]]
+- [[MOC - Projects]] · [[MOC - Decisions]] · [[MOC - Sessions]] · [[MOC - Topics]]
 - Reviews live in `Calendar/`, start one from the `review` or `weekly-review` template in `System/Templates/`.
 - Rules: [[conventions]] · Schema: [[Schema]] · Tags: [[Tags]] · Agents: [[Agents]] · Queries: [[Queries]] · Ops log: [[Log]]
 

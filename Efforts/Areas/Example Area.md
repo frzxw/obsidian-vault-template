@@ -21,3 +21,4 @@ _here; they live in `Efforts/Projects/` and link back to this area._
 
 ## Linked goals and projects
 - Served by [[Example Goal]] and [[Example Project]].
+- Habits: [[Example Habit]]

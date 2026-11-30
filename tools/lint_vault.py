@@ -231,7 +231,7 @@ def main() -> int:
                 warnings.append(f"{rel}: no frontmatter (skipped type checks)")
             continue
         if "type" not in props:
-            if rel not in SKIP_FILES:
+            if rel not in SKIP_FILES and not rel.startswith("Calendar/Handoffs/"):
                 warnings.append(f"{rel}: frontmatter without a type")
             continue
 
@@ -309,6 +309,48 @@ def main() -> int:
         if props["type"] in GRAPH_TYPES and degree.get(stem, 0) == 0:
             errors.append(
                 f"{rel}: isolated note (type {props['type']} has no link to or from any note)"
+            )
+
+    # Provenance: an agent-written note names its model (conventions section 5).
+    for rel, (props, body, stem) in parsed.items():
+        if props.get("generated") and not props.get("model"):
+            warnings.append(
+                f"{rel}: provenance incomplete, 'generated' is set but 'model' is missing"
+            )
+
+    # Reachability: every content note is findable from the hub layer
+    # (Home, a MOC, or the handoff prompt) by following wikilinks
+    # (conventions section 9). Calendar, Inbox, Imports, and System notes
+    # are exempt as targets; traversal passes through every note.
+    edges: dict[str, set[str]] = {}
+    for rel, (props, body, stem) in parsed.items():
+        targets = set()
+        for link in extract_links(props, body):
+            resolved = resolve(link)
+            if resolved and resolved != stem:
+                targets.add(resolved)
+        edges[stem] = targets
+    roots = [
+        stem
+        for rel, (props, body, stem) in parsed.items()
+        if rel in ("Home.md", "NEXT SESSION PROMPT.md")
+        or rel.startswith("Atlas/Maps/")
+    ]
+    reachable = set(roots)
+    stack = list(roots)
+    while stack:
+        current = stack.pop()
+        for nxt in edges.get(current, set()):
+            if nxt not in reachable:
+                reachable.add(nxt)
+                stack.append(nxt)
+    for rel, (props, body, stem) in parsed.items():
+        if rel.startswith(("Calendar/", "Inbox/", "Imports/", SYSTEM_PREFIX)):
+            continue
+        if props.get("type") in GRAPH_TYPES and stem not in reachable:
+            warnings.append(
+                f"{rel}: not reachable from Home, a MOC, or NEXT SESSION PROMPT "
+                "(link it into its hub or relations)"
             )
 
     for base in sorted(ROOT.rglob("*.base")):

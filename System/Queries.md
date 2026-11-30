@@ -110,6 +110,26 @@ WHERE type = "literature" AND (status = "to-read" OR status = "reading")
 SORT status ASC, progress DESC
 ```
 
+## Authorship and activity
+
+Every note an agent wrote, newest first (the observability view; the same
+record lives per-operation in `System/Log.md`):
+
+```dataview
+TABLE generated, model, last-edited-by, file.mtime AS "Changed"
+WHERE generated
+SORT file.mtime DESC
+LIMIT 30
+```
+
+Notes per agent and model:
+
+```dataview
+TABLE length(rows) AS "Notes"
+WHERE generated
+GROUP BY generated + " / " + model
+```
+
 ## Hygiene
 
 Inbox captures, oldest first (anything older than 2 days gets processed at

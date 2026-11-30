@@ -31,11 +31,14 @@ sequences the session around it.
 3. Archive the outgoing handoff to
    `Calendar/Handoffs/YYYY-MM-DD HHmm <agent-id>.md` (done, blocked,
    next), then rewrite `NEXT SESSION PROMPT.md` to match.
-4. Append one line per create, edit, merge, or supersede to
+4. Stamp provenance: notes you created carry `generated` (your registry
+   ID plus timestamp) and `model` (the model you are running); notes you
+   edited carry `last-edited-by` set to your ID.
+5. Append one line per create, edit, merge, or supersede to
    `System/Log.md`.
-5. Run `python3 tools/lint_vault.py`. Fix what is mechanical; report what
+6. Run `python3 tools/lint_vault.py`. Fix what is mechanical; report what
    needs a decision. Do not commit on a red linter.
-6. If the vault is a git repo and the tree changed, commit with a
+7. If the vault is a git repo and the tree changed, commit with a
    Conventional Commits message naming the session's outcome.
 
 Done means: the next agent can start from `NEXT SESSION PROMPT.md` alone,

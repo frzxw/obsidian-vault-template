@@ -76,6 +76,12 @@ If the relevant context isn't in those files, ask the user rather than guessing.
   the user's handwritten content.
 - **Daily log auto-on.** At session start add a timestamped entry with 2-4 bullets to today's
   daily note Log section; add an outcome line at the end. Skip purely informational sessions.
+- **Provenance on every agent write.** A note an agent creates carries
+  `generated` (its registry ID plus timestamp) and `model` (the model it is
+  running) in frontmatter. A note an agent edits gets `last-edited-by` set to
+  its ID. The owner writes as `human`. Together with `System/Log.md`, this is
+  the vault's observability layer: any note can answer who wrote it, with
+  which model, and who touched it last, without opening the ops log.
 - **Session-end promotion sweep.** "This session produced X, Y, Z. Want me to promote any of them?
   X looks like a Resource, Y like a Decision?"
 - **Denormalize, then promote.** Capture fast inside the project; lift cross-cutting items
@@ -143,6 +149,15 @@ clean by rule: every content note links to at least one entity (its project, are
 goal, or a related note) and is linked back to or registered in the nearest MOC.
 An isolated note is a defect, not a style choice. Graph color groups are defined
 once in `.obsidian/graph.json`, keyed by `type`, do not restyle the graph locally.
+
+Integration is checked, not hoped for. Every content note must be reachable
+from the hub layer (`Home.md`, a MOC in `Atlas/Maps/`, or
+`NEXT SESSION PROMPT.md`) by following wikilinks; a note can be linked and
+still be stranded outside the map. Each type also carries the relations
+listed in [[Schema]] (a feature links its project and a related ticket or
+person, a literature note links the knowledge note it feeds, and so on).
+The linter warns on unreachable notes; the weekly review clears them by
+linking the note into its hub or its relations.
 
 ## 10. MOC maintenance
 
@@ -243,6 +258,8 @@ a wish; the linter is what makes these rules real.
 | Templates | Notes start from their template; headings are a contract (§6) | Linter heading check (error) |
 | Tags | Closed vocabulary from `System/Tags.md` (§6, §9) | Linter tag check (error) |
 | Graph | Every content note linked at least once; no orphans (§9) | Linter graph check (error) |
+| Graph reachability | Every content note reachable from Home, a MOC, or the handoff prompt (§9) | Linter reachability check (warning) |
+| Provenance | Agent-written notes carry `generated` and `model`; edits set `last-edited-by` (§5) | Linter provenance check (warning) |
 | Secrets | No credentials in any note (§3) | Linter secret scan + gitleaks (error) |
 | Views | Dashboards are Bases files in `Views/` (§2) | Linter Bases structure check (error) |
 

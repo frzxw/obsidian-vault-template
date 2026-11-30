@@ -13,7 +13,7 @@ Every project, curated by hand on top and complete below. Active projects live i
 - [[Example Project]], a fictional example showing the shape of a project note and its tickets.
 
 ## Planned / dormant
-- _(empty)_
+- [[Example Archived Project]], an archived example, kept in `Archive/` with `status: archived`.
 
 ## Full list
 
