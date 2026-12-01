@@ -7,6 +7,9 @@ tags: [meta, schema]
 
 The single source of truth for every frontmatter property in this vault.
 `type` is the primary discriminator used by every dashboard and board.
+Canonical for humans: this file. The machine-readable mirror is
+`System/schema.yaml`, canonical for machines; the linter errors when the
+two disagree on type or property names.
 
 > Discipline: a property does not exist until it is documented here.
 > Never change the meaning of an existing property, add a new one and migrate.
@@ -45,7 +48,7 @@ These mean the same thing on every note type:
 
 | Type | File location pattern | Properties (name: value type, allowed values) |
 |---|---|---|
-| `project` | `Efforts/Projects/<P>/<P>.md` | `title`: string · `status`: enum `active`/`dormant`/`archived` · `stack`: list[string] · `repo-url`: string (url) · `goal`: wikilink `[[Goal]]` · `started`: date · `deadline`: date · `last-reviewed`: date · `last-dependency-check`: date · `client-work`: bool · `tags`: list, e.g. `[project]` |
+| `project` | `Efforts/Projects/<P>/<P>.md` | `title`: string · `status`: enum `active`/`dormant`/`archived` · `stack`: list[string] · `repo-url`: string (url) · `goal`: wikilink `[[Goal]]` · `area`: wikilink `[[Area]]` · `started`: date · `deadline`: date · `last-reviewed`: date · `last-dependency-check`: date · `client-work`: bool · `tags`: list, e.g. `[project]` |
 | `goal` | `Efforts/Goals/<Goal>.md` | `title`: string · `status`: enum `active`/`achieved`/`dropped`/`someday` · `target-date`: date · `measure`: string (how success is counted) · `area`: wikilink `[[Area]]` · `tags`: list |
 | `feature` (ticket) | `Efforts/Projects/<P>/<Name>.md` | `status`: enum `Unplanned`/`Next`/`Doing`/`Waiting`/`Done` · `parent`: wikilink `[[Project]]` · `project`: wikilink `[[Project]]` (always top level) · `due`: date · `priority`: enum `low`/`medium`/`high` · `waiting-on`: string (required when status is `Waiting`) · `created`: date · `tags`: list |
 | `task` | `Efforts/Projects/<P>/<Name>.md` or `Calendar/Daily/` | `status`: enum `todo`/`doing`/`done`/`cancelled` · `due`: date · `scheduled`: date · `priority`: enum `low`/`medium`/`high` · `project`: wikilink (optional) · `context`: string (e.g. `@home`, `@computer`) · `tags`: list |
@@ -67,6 +70,11 @@ These mean the same thing on every note type:
 | `retro` | `Efforts/Projects/<P>/…` | `title`: string · `date`: date · `project`: wikilink · `tags`: `[retro]` |
 | `dashboard` | `Home.md` (root) | `tags`: `[dashboard]` |
 | `moc` | `Atlas/Maps/MOC - *.md` | `tags`: `[moc]` |
+
+One clarification on the `knowledge` type: the System registry files (this
+Schema, Tags, Agents, and Log) also carry type `knowledge`, because they are
+reference notes. Queries and views that list knowledge notes must exclude
+the `System/` folder, or the registry files show up as ordinary knowledge.
 
 ## Writing rules
 

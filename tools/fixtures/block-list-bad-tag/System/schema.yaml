@@ -1,0 +1,86 @@
+# Fixture schema: mirrors this fixture's System/Schema.md.
+# Canonical for machines: this file. System/Schema.md is the human
+# document; the linter errors when the two disagree on type or property
+# names.
+
+shared:
+  type: {kind: text}
+  title: {kind: text}
+  aliases: {kind: list of text}
+  tags: {kind: list of text}
+  created: {kind: date}
+  updated: {kind: date}
+  project: {kind: wikilink}
+  generated: {kind: text}
+  model: {kind: text}
+  last-edited-by: {kind: text}
+  verified: {kind: list of text}
+  review: {kind: enum, values: [pending, accepted, rejected]}
+  id: {kind: text}
+  summary: {kind: text}
+  sensitivity: {kind: enum, values: [public, internal, private, secret]}
+  source-type: {kind: enum, values: [human-stated, primary-source, web, agent-inference, imported, synthesized]}
+  confidence: {kind: enum, values: [low, medium, high]}
+  verified-at: {kind: date}
+  superseded-by: {kind: wikilink}
+  supersedes: {kind: wikilink}
+  valid-until: {kind: date}
+
+types:
+  project:
+    properties:
+      title: {kind: text, required: true}
+      status: {kind: enum, values: [active, dormant, archived], required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Fixture mini-vault: only the templates a check needs are shipped."
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Fixture mini-vault: no Views or Queries are shipped."
+  feature:
+    properties:
+      status: {kind: enum, values: [Unplanned, Next, Doing, Waiting, Done], required: true}
+      project: {kind: wikilink, required: true}
+      waiting-on: {kind: text, required-if: {property: status, value: Waiting}}
+      created: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Fixture mini-vault: only the templates a check needs are shipped."
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Fixture mini-vault: no Views or Queries are shipped."
+  meeting:
+    properties:
+      title: {kind: text, required: true}
+      date: {kind: date, required: true}
+      attendees: {kind: list of wikilink, required: true}
+      project: {kind: wikilink, required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Fixture mini-vault: only the templates a check needs are shipped."
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Fixture mini-vault: no Views or Queries are shipped."
+  person:
+    properties:
+      title: {kind: text, required: true}
+      status: {kind: enum, values: [active, dormant, archived], required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Fixture mini-vault: only the templates a check needs are shipped."
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Fixture mini-vault: no Views or Queries are shipped."
+  knowledge:
+    properties:
+      kind: {kind: enum, values: [concept, statement, question, quote], required: true}
+      sources: {kind: list of wikilink, required: true}
+      created: {kind: date, required: true}
+      updated: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Fixture mini-vault: no Views or Queries are shipped."
+  dashboard:
+    properties:
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Home.md is a hand-maintained hub; there is no dashboard template by design."
+      example: "Fixture mini-vault: examples exist only where a check needs one."
+      read-surface: "Home.md is itself the read surface; nothing lists it."

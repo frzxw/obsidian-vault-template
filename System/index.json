@@ -1,0 +1,564 @@
+[
+  {
+    "path": "AGENTS.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "Archive/Example Archived Project.md",
+    "type": "project",
+    "status": "archived",
+    "summary": "Archived example project, replaced by [[Example Project]]. Kept as the shape reference for archived projects.",
+    "links": [
+      "Example Area",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Atlas/Decisions/2026-01-01 example-decision.md",
+    "type": "decision",
+    "status": "accepted",
+    "summary": "Decision to run the linter before every commit instead of after. Revisit if commit friction grows.",
+    "links": [
+      "MOC - Decisions"
+    ]
+  },
+  {
+    "path": "Atlas/Decisions/README.md",
+    "type": null,
+    "links": [
+      "MOC - Decisions",
+      "Schema",
+      "Views/Decisions.base"
+    ]
+  },
+  {
+    "path": "Atlas/Logs/2026-01-06 example-log.md",
+    "type": "log",
+    "summary": "Resting heart rate readings, recorded daily. Read when reviewing the health area or its habits.",
+    "links": [
+      "Example Habit"
+    ]
+  },
+  {
+    "path": "Atlas/Maps/MOC - Decisions.md",
+    "type": "moc",
+    "summary": "Map of all decisions and ADRs.",
+    "links": [
+      "2026-01-01 example-decision",
+      "ADR - Example Decision",
+      "README",
+      "Views/Decisions.base"
+    ]
+  },
+  {
+    "path": "Atlas/Maps/MOC - Projects.md",
+    "type": "moc",
+    "summary": "Map of all projects, curated on top and complete below.",
+    "links": [
+      "Example Archived Project",
+      "Example Project",
+      "Views/Projects.base"
+    ]
+  },
+  {
+    "path": "Atlas/Maps/MOC - Sessions.md",
+    "type": "moc",
+    "summary": "Map of session handoffs and daily notes.",
+    "links": [
+      "2026-01-06",
+      "2026-01-06 1700 agent-example",
+      "NEXT SESSION PROMPT"
+    ]
+  },
+  {
+    "path": "Atlas/Maps/MOC - Topics.md",
+    "type": "moc",
+    "summary": "Map of the knowledge layer: evergreen notes and reading.",
+    "links": [
+      "Example Evergreen Note",
+      "Example Literature Note"
+    ]
+  },
+  {
+    "path": "Atlas/Notes/Example Evergreen Note.md",
+    "type": "knowledge",
+    "summary": "Why spaced review beats re-reading, and when each one applies. Read before designing any review or learning feature.",
+    "links": [
+      "Example Literature Note",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Atlas/People/Example Person.md",
+    "type": "person",
+    "status": "active",
+    "summary": "Example collaborator on [[Example Project]]. Contact cadence and open items live here.",
+    "links": [
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Atlas/Snippets/example-snippet.md",
+    "type": "snippet",
+    "summary": "Reusable TypeScript snippet for debouncing input. Used by [[Example Project]].",
+    "links": [
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Atlas/Sources/Example Literature Note.md",
+    "type": "literature",
+    "status": "read",
+    "summary": "Notes on a book about spaced review: the claims worth keeping and the ones to test. The source behind [[Example Evergreen Note]].",
+    "links": [
+      "Example Evergreen Note",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "CHANGELOG.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "CLAUDE.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "Calendar/Daily/2026-01-06.md",
+    "type": "daily",
+    "summary": "Example day: feature work on the review queue, one bug found, one literature note finished.",
+    "links": [
+      "Bug - Example Bug",
+      "Example Feature",
+      "Example Literature Note",
+      "Example Person",
+      "Example Project",
+      "NEXT SESSION PROMPT"
+    ]
+  },
+  {
+    "path": "Calendar/Handoffs/2026-01-06 1700 agent-example.md",
+    "type": null,
+    "links": [
+      "Example Evergreen Note",
+      "Example Feature",
+      "Example Literature Note",
+      "Example Person"
+    ]
+  },
+  {
+    "path": "Calendar/Monthly/2026-01-31.md",
+    "type": "review",
+    "summary": "Example monthly review for January 2026.",
+    "links": [
+      "2026-01-01 example-decision",
+      "Example Area",
+      "Example Goal",
+      "Example Habit",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Calendar/Quarterly/2026-03-31.md",
+    "type": "review",
+    "summary": "Example quarterly review for the first quarter of 2026.",
+    "links": [
+      "Example Area",
+      "Example Goal",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Calendar/Weekly/2026-01-11.md",
+    "type": "review",
+    "summary": "Example weekly review for the week ending 2026-01-11.",
+    "links": [
+      "Example Feature",
+      "Log",
+      "NEXT SESSION PROMPT"
+    ]
+  },
+  {
+    "path": "Calendar/Yearly/2026-12-31.md",
+    "type": "review",
+    "summary": "Example annual review for 2026.",
+    "links": [
+      "2026-01-01 example-decision",
+      "Example Area",
+      "Example Goal"
+    ]
+  },
+  {
+    "path": "Efforts/Areas/Example Area.md",
+    "type": "area",
+    "status": "active",
+    "summary": "The health area: the standard it maintains and how it is reviewed.",
+    "links": [
+      "Example Goal",
+      "Example Habit",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Goals/Example Goal.md",
+    "type": "goal",
+    "status": "active",
+    "summary": "Ship the Example Project MVP by the end of March 2026.",
+    "links": [
+      "Example Area",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Habits/Example Habit.md",
+    "type": "habit",
+    "status": "active",
+    "summary": "Example habit definition: what counts, when it runs, and where the record lives.",
+    "links": [
+      "2026-01-06 example-log",
+      "Example Area"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/2026-01-05 Example Meeting.md",
+    "type": "meeting",
+    "summary": "Kickoff notes for Example Project: scope, stack, and the first milestone.",
+    "links": [
+      "Example Person",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/2026-01-09 Example Retro.md",
+    "type": "retro",
+    "summary": "Retro on the first week of Example Project: the feature shipped, and capture timestamps are the friction to fix.",
+    "links": [
+      "2026-01-05 Example Meeting",
+      "2026-01-06",
+      "Bug - Example Bug",
+      "Example Feature",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/ADR - Example Decision.md",
+    "type": "adr",
+    "status": "accepted",
+    "summary": "Store review state in D1 rather than KV. Accepted for Example Project.",
+    "links": [
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/Bug - Example Bug.md",
+    "type": "bug",
+    "status": "open",
+    "summary": "Review cards repeat inside one session instead of spacing across days.",
+    "links": [
+      "Example Feature",
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/Example Feature.md",
+    "type": "feature",
+    "status": "Doing",
+    "summary": "Build the review queue for Example Project: the cards due today, in order.",
+    "links": [
+      "Example Project"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/Example Project.md",
+    "type": "project",
+    "status": "active",
+    "summary": "Example Project turns reading highlights into spaced review cards. The worked example of a project note and its tickets.",
+    "links": [
+      "2026-01-05 Example Meeting",
+      "2026-01-09 Example Retro",
+      "ADR - Example Decision",
+      "Bug - Example Bug",
+      "Example Area",
+      "Example Feature",
+      "Example Goal",
+      "Example Task",
+      "MOC - Projects",
+      "example-snippet"
+    ]
+  },
+  {
+    "path": "Efforts/Projects/Example Project/Example Task.md",
+    "type": "task",
+    "status": "todo",
+    "summary": "Write the README section for the review queue.",
+    "links": [
+      "Example Project"
+    ]
+  },
+  {
+    "path": "GEMINI.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "Home.md",
+    "type": "dashboard",
+    "summary": "Vault dashboard: board, inbox, goals, and decisions at a glance. Start here.",
+    "links": [
+      "Agents",
+      "Log",
+      "MOC - Decisions",
+      "MOC - Projects",
+      "MOC - Sessions",
+      "MOC - Topics",
+      "Queries",
+      "Schema",
+      "Tags",
+      "Views/Active Work.base",
+      "Views/Decisions.base",
+      "Views/Goals.base",
+      "Views/Inbox.base",
+      "Views/Projects.base",
+      "conventions"
+    ]
+  },
+  {
+    "path": "Imports/Example Import - Readwise Highlight.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "Inbox/2026-01-01 0900 example-idea.md",
+    "type": "idea",
+    "status": "new",
+    "summary": "Dark mode for the example project reading view. Captured, not yet processed.",
+    "links": []
+  },
+  {
+    "path": "NEXT SESSION PROMPT.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "README.md",
+    "type": null,
+    "links": []
+  },
+  {
+    "path": "System/Agents.md",
+    "type": "knowledge",
+    "links": [
+      "Log"
+    ]
+  },
+  {
+    "path": "System/Log.md",
+    "type": "knowledge",
+    "links": []
+  },
+  {
+    "path": "System/Memory/INDEX.md",
+    "type": "memory",
+    "summary": "Index of the Memory files and what each one holds.",
+    "links": [
+      "Log",
+      "about-the-owner",
+      "preferences",
+      "threads"
+    ]
+  },
+  {
+    "path": "System/Memory/about-the-owner.md",
+    "type": "memory",
+    "summary": "Durable facts about the vault owner: identity, work, and constraints.",
+    "links": []
+  },
+  {
+    "path": "System/Memory/preferences.md",
+    "type": "memory",
+    "summary": "How the owner wants agents to work: formats, defaults, and standing choices.",
+    "links": []
+  },
+  {
+    "path": "System/Memory/threads.md",
+    "type": "memory",
+    "summary": "Ongoing threads that span months, with their current state.",
+    "links": []
+  },
+  {
+    "path": "System/Queries.md",
+    "type": "knowledge",
+    "summary": "The query library: named Dataview and core search queries for reading the vault fast.",
+    "links": [
+      "Schema",
+      "conventions"
+    ]
+  },
+  {
+    "path": "System/Schema.md",
+    "type": "knowledge",
+    "links": [
+      "Area",
+      "Goal",
+      "Name",
+      "Note",
+      "Project"
+    ]
+  },
+  {
+    "path": "System/Tags.md",
+    "type": "knowledge",
+    "links": []
+  },
+  {
+    "path": "System/Templates/adr.md",
+    "type": "adr",
+    "status": "proposed",
+    "links": [
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/area.md",
+    "type": "area",
+    "status": "active",
+    "links": []
+  },
+  {
+    "path": "System/Templates/bug-log.md",
+    "type": "bug",
+    "status": "open",
+    "links": [
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/daily-note.md",
+    "type": "daily",
+    "links": []
+  },
+  {
+    "path": "System/Templates/decision.md",
+    "type": "decision",
+    "status": "pending",
+    "links": []
+  },
+  {
+    "path": "System/Templates/feature.md",
+    "type": "feature",
+    "status": "Unplanned",
+    "links": [
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/goal.md",
+    "type": "goal",
+    "status": "active",
+    "links": []
+  },
+  {
+    "path": "System/Templates/habit.md",
+    "type": "habit",
+    "status": "active",
+    "links": []
+  },
+  {
+    "path": "System/Templates/idea-capture.md",
+    "type": "idea",
+    "status": "new",
+    "links": []
+  },
+  {
+    "path": "System/Templates/knowledge.md",
+    "type": "knowledge",
+    "links": []
+  },
+  {
+    "path": "System/Templates/literature-note.md",
+    "type": "literature",
+    "status": "to-read",
+    "links": [
+      "Knowledge note",
+      "Project",
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/log.md",
+    "type": "log",
+    "links": []
+  },
+  {
+    "path": "System/Templates/meeting-note.md",
+    "type": "meeting",
+    "links": [
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/memory.md",
+    "type": "memory",
+    "links": [
+      "Log"
+    ]
+  },
+  {
+    "path": "System/Templates/person.md",
+    "type": "person",
+    "status": "active",
+    "links": []
+  },
+  {
+    "path": "System/Templates/project-overview.md",
+    "type": "project",
+    "status": "active",
+    "links": [
+      "Views/Active Work.base"
+    ]
+  },
+  {
+    "path": "System/Templates/retro.md",
+    "type": "retro",
+    "links": [
+      "Project Name"
+    ]
+  },
+  {
+    "path": "System/Templates/review.md",
+    "type": "review",
+    "links": [
+      "Views/Decisions.base"
+    ]
+  },
+  {
+    "path": "System/Templates/snippet.md",
+    "type": "snippet",
+    "links": []
+  },
+  {
+    "path": "System/Templates/task.md",
+    "type": "task",
+    "status": "todo",
+    "links": []
+  },
+  {
+    "path": "System/Templates/weekly-review.md",
+    "type": "review",
+    "links": [
+      "Log",
+      "NEXT SESSION PROMPT"
+    ]
+  },
+  {
+    "path": "System/conventions.md",
+    "type": null,
+    "links": [
+      "Schema",
+      "wikilinks"
+    ]
+  }
+]

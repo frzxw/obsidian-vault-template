@@ -1,0 +1,9 @@
+filters:
+  and:
+    - type == "knowledge"
+views:
+  - type: table
+    name: Bad
+    order:
+      - file.name
+      - nonsense-field

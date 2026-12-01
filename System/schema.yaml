@@ -1,0 +1,211 @@
+# Machine-readable vault schema: every note type, its properties, their
+# kinds, which are required, and the conditional requirements.
+# Canonical for machines: this file. System/Schema.md is the human
+# document; the linter errors when the two disagree on type or property
+# names. Kinds: text, number, date, datetime, checkbox, wikilink,
+# list of wikilink, list of text, enum (with values).
+
+shared:
+  type: {kind: text}
+  title: {kind: text}
+  aliases: {kind: list of text}
+  tags: {kind: list of text}
+  created: {kind: date}
+  updated: {kind: date}
+  project: {kind: wikilink}
+  generated: {kind: text}
+  model: {kind: text}
+  last-edited-by: {kind: text}
+  verified: {kind: list of text}
+  review: {kind: enum, values: [pending, accepted, rejected]}
+  id: {kind: text}
+  summary: {kind: text}
+  sensitivity: {kind: enum, values: [public, internal, private, secret]}
+  source-type: {kind: enum, values: [human-stated, primary-source, web, agent-inference, imported, synthesized]}
+  confidence: {kind: enum, values: [low, medium, high]}
+  verified-at: {kind: date}
+  superseded-by: {kind: wikilink}
+  supersedes: {kind: wikilink}
+  valid-until: {kind: date}
+
+types:
+  project:
+    properties:
+      title: {kind: text, required: true}
+      status: {kind: enum, values: [active, dormant, archived], required: true}
+      stack: {kind: list of text, required: true}
+      repo-url: {kind: text, required: true}
+      goal: {kind: wikilink, required: true}
+      area: {kind: wikilink, required: true}
+      started: {kind: date, required: true}
+      deadline: {kind: date, required: true}
+      last-reviewed: {kind: date, required: true}
+      last-dependency-check: {kind: date, required: true}
+      client-work: {kind: checkbox, required: true}
+      tags: {kind: list of text, required: true}
+  goal:
+    properties:
+      title: {kind: text, required: true}
+      status: {kind: enum, values: [active, achieved, dropped, someday], required: true}
+      target-date: {kind: date, required: true}
+      measure: {kind: text, required: true}
+      area: {kind: wikilink, required: true}
+      tags: {kind: list of text, required: true}
+  feature:
+    properties:
+      status: {kind: enum, values: [Unplanned, Next, Doing, Waiting, Done], required: true}
+      parent: {kind: wikilink, required: true}
+      project: {kind: wikilink, required: true}
+      due: {kind: date, required: true}
+      priority: {kind: enum, values: [low, medium, high], required: true}
+      waiting-on: {kind: text, required-if: {property: status, value: Waiting}}
+      created: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+  task:
+    properties:
+      status: {kind: enum, values: [todo, doing, done, cancelled], required: true}
+      due: {kind: date, required: true}
+      scheduled: {kind: date, required: true}
+      priority: {kind: enum, values: [low, medium, high], required: true}
+      project: {kind: wikilink}
+      context: {kind: text, required: true}
+      tags: {kind: list of text, required: true}
+  habit:
+    properties:
+      title: {kind: text, required: true}
+      status: {kind: enum, values: [active, paused, retired], required: true}
+      cadence: {kind: text, required: true}
+      area: {kind: wikilink, required: true}
+      started: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+  adr:
+    properties:
+      title: {kind: text, required: true}
+      date: {kind: date, required: true}
+      status: {kind: enum, values: [proposed, accepted, rejected, superseded], required: true}
+      project: {kind: wikilink, required: true}
+      tags: {kind: list of text, required: true}
+  decision:
+    properties:
+      date: {kind: date, required: true}
+      status: {kind: enum, values: [pending, accepted, superseded], required: true}
+      owner: {kind: text, required: true}
+      revisit-date: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+  bug:
+    properties:
+      title: {kind: text, required: true}
+      date: {kind: date, required: true}
+      project: {kind: wikilink, required: true}
+      status: {kind: enum, values: [open, fixed], required: true}
+      severity: {kind: enum, values: [low, medium, high, critical], required: true}
+      tags: {kind: list of text, required: true}
+  idea:
+    properties:
+      status: {kind: enum, values: [new, someday, promoted, dropped], required: true}
+      promoted-to: {kind: wikilink}
+      created: {kind: date, required: true}
+  daily:
+    properties:
+      date: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      read-surface: "Daily notes are opened through the daily-notes plugin and the Calendar folder; no view or standing query lists them."
+  review:
+    properties:
+      date: {kind: date, required: true}
+      period: {kind: enum, values: [weekly, monthly, quarterly, annual], required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      read-surface: "Reviews are produced and read by the review routines inside Calendar/; no view or standing query lists them."
+  meeting:
+    properties:
+      title: {kind: text, required: true}
+      date: {kind: date, required: true}
+      attendees: {kind: list of wikilink, required: true}
+      project: {kind: wikilink, required: true}
+      tags: {kind: list of text, required: true}
+  snippet:
+    properties:
+      title: {kind: text, required: true}
+      language: {kind: text, required: true}
+      source: {kind: text, required: true}
+      created: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+  literature:
+    properties:
+      title: {kind: text, required: true}
+      source: {kind: text, required: true}
+      source-url: {kind: text, required: true}
+      authors: {kind: list of text, required: true}
+      status: {kind: enum, values: [to-read, reading, read, reference], required: true}
+      medium: {kind: enum, values: [book, article, paper, video, podcast, course], required: true}
+      rating: {kind: number, required: true}
+      progress: {kind: number, required: true}
+      date-read: {kind: date, required: true}
+      project: {kind: wikilink}
+      tags: {kind: list of text, required: true}
+  knowledge:
+    properties:
+      kind: {kind: enum, values: [concept, statement, question, quote], required: true}
+      sources: {kind: list of wikilink, required: true}
+      created: {kind: date, required: true}
+      updated: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+    waive:
+      read-surface: "Knowledge notes surface through the Topics MOC and search; the query library lists them only inside System-excluded scopes."
+  log:
+    properties:
+      date: {kind: date, required: true}
+      category: {kind: enum, values: [health, finance, training, other], required: true}
+      metric: {kind: text, required: true}
+      value: {kind: number, required: true}
+      unit: {kind: text, required: true}
+      project: {kind: wikilink}
+      tags: {kind: list of text, required: true}
+    waive:
+      read-surface: "Logs are read inside the area and habit reviews they feed; no view or standing query lists them."
+  area:
+    properties:
+      status: {kind: enum, values: [active, dormant], required: true}
+      created: {kind: date, required: true}
+      last-reviewed: {kind: date, required: true}
+      review-cadence: {kind: text, required: true}
+      tags: {kind: list of text, required: true}
+  person:
+    properties:
+      status: {kind: enum, values: [active, dormant, archived], required: true}
+      role: {kind: text, required: true}
+      organization: {kind: text, required: true}
+      contact: {kind: text, required: true}
+      last-contact: {kind: date, required: true}
+      next-follow-up: {kind: date, required: true}
+      follow-up-cadence: {kind: text, required: true}
+      birthday: {kind: date, required: true}
+      tags: {kind: list of text, required: true}
+  memory:
+    properties:
+      category: {kind: enum, values: [preferences, thread, person, decision], required: true}
+      created: {kind: date, required: true}
+      updated: {kind: date, required: true}
+      valid-as-of: {kind: date, required: true}
+    waive:
+      example: "Memory notes live in System/Memory by definition, so no example of this type can sit outside System/."
+  retro:
+    properties:
+      title: {kind: text, required: true}
+      date: {kind: date, required: true}
+      project: {kind: wikilink, required: true}
+      tags: {kind: list of text, required: true}
+  dashboard:
+    properties:
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "Home.md is a hand-maintained hub; there is no dashboard template by design."
+      read-surface: "Home.md is itself the read surface; nothing lists it."
+  moc:
+    properties:
+      tags: {kind: list of text, required: true}
+    waive:
+      template: "MOCs are hand-maintained hub notes; there is no moc template by design."
+      read-surface: "MOCs are navigation hubs, read directly rather than through a view or query."

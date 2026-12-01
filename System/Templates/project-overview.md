@@ -10,6 +10,7 @@ stack: []
 repo-url:
 started: "<% tp.date.now('YYYY-MM-DD') %>"
 goal:
+area:
 deadline:
 last-reviewed:
 last-dependency-check:

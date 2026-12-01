@@ -124,6 +124,11 @@ If the relevant context isn't in those files, ask the user rather than guessing.
 - **Template first.** Every typed note starts from its template in
   `System/Templates/`. The template's frontmatter keys and `##` headings are a
   contract: never delete, rename, or reorder them. Add sections below, not instead.
+- **One template system: Templater.** The core Templates plugin is disabled in
+  the shipped `.obsidian` config, and Templater triggers on file creation, so a
+  note created from `System/Templates/` renders its `<% ... %>` syntax instead
+  of showing it raw. Daily notes keep their core plugin, which points at the
+  same Templater template.
 
 ## 7. Board model: document-as-ticket
 
@@ -172,6 +177,19 @@ listed in [[Schema]] (a feature links its project and a related ticket or
 person, a literature note links the knowledge note it feeds, and so on).
 The linter warns on unreachable notes; the weekly review clears them by
 linking the note into its hub or its relations.
+
+**Graph at scale.** Color groups follow the vault areas, so a crowded graph
+still reads at a glance: Efforts types (project, goal, feature, task, habit,
+area, bug, retro, meeting) are warm clay, ochre, and rust tones; Atlas types
+(knowledge, literature, snippet, log, person, decision, adr) are cool slate,
+teal, and ink blue; Calendar types (daily, review) are quiet warm grays;
+System and hub types (moc, dashboard, memory) are deep ink; the Inbox type
+(idea) is dimmed. MOCs and project overview notes are the intended
+high-degree hubs, and spokes link to them rather than to each other, which
+keeps the layout hub-and-spoke as the note count grows. The global graph is
+for orientation only: tags, attachments, and unresolved links stay hidden,
+labels fade in on zoom, and detail work happens in the local graph of the
+note in hand.
 
 ## 10. MOC maintenance
 
@@ -277,6 +295,11 @@ a wish; the linter is what makes these rules real.
 | Judgment metadata | `sensitivity`, `confidence`, `source-type` stay inside their enums; `id` is unique; `verified` pairs with `verified-at` (§6) | Linter enum and uniqueness checks (error), pair check (warning) |
 | Secrets | No credentials in any note (§3) | Linter secret scan + gitleaks (error) |
 | Views | Dashboards are Bases files in `Views/` (§2) | Linter Bases structure check (error) |
+| Schema source | `System/schema.yaml` is canonical for machines, `System/Schema.md` for humans; the two agree on type and property names (§6) | Linter drift check (error) |
+| Consumer fields | Views and Dataview queries reference schema properties or known built-ins only (§6) | Linter consumer field check (error) |
+| Coverage | Every type has a template, a filled example, and a read surface, or a waiver in `System/schema.yaml` (§6) | Linter coverage check (error) |
+| Skills and routines | Every skill is served by a routine or waived as on-demand; every routine names an existing skill | Linter skill coverage check (error) |
+| Generated files | `.obsidian/types.json` and `System/index.json` are generated from `System/schema.yaml`, never hand-edited | `tools/generate.py --check` in CI (error) |
 
 Enforcement runs at three points: the pre-commit hook before a commit lands,
 GitHub Actions on every push and pull request, and a manual

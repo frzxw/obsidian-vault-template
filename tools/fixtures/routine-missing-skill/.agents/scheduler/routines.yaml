@@ -1,0 +1,5 @@
+routines:
+  - id: daily-note-open
+    skill: vault-daily
+  - id: ghost-patrol
+    skill: vault-ghost
