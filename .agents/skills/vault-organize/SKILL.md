@@ -5,6 +5,8 @@ description: Keep the vault structure clean: file promotions, update MOCs, promo
 
 # Vault organize
 
+Routines served: `weekly-organize`.
+
 ## Placement
 
 A note lives in exactly one home, chosen by the PARA test in conventions

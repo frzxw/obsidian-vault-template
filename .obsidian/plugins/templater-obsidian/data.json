@@ -1,1 +1,1 @@
-{"enable_system_commands": false, "templates_folder": "System/Templates", "trigger_on_file_creation": false}
+{"enable_system_commands": false, "templates_folder": "System/Templates", "trigger_on_file_creation": true}

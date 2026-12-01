@@ -26,6 +26,10 @@ with `System/conventions.md` as the only rulebook.
 ## Decision Owner
 Vault owner.
 
+## Consequences
+Commits take a few seconds longer. In return, a change that breaks the
+vault's own rules never lands silently.
+
 ## Revisit Trigger
 Reopen when the note count passes 5,000, or when an agent fails to follow the
 same convention twice in a row.

@@ -7,28 +7,171 @@
   "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
-    { "query": "type: project", "color": { "a": 1, "rgb": 15158332 } },
-    { "query": "type: goal", "color": { "a": 1, "rgb": 3066993 } },
-    { "query": "type: feature", "color": { "a": 1, "rgb": 3447003 } },
-    { "query": "type: task", "color": { "a": 1, "rgb": 10181046 } },
-    { "query": "type: decision", "color": { "a": 1, "rgb": 15963010 } },
-    { "query": "type: adr", "color": { "a": 1, "rgb": 15105570 } },
-    { "query": "type: person", "color": { "a": 1, "rgb": 8199320 } },
-    { "query": "type: knowledge", "color": { "a": 1, "rgb": 1752220 } },
-    { "query": "type: literature", "color": { "a": 1, "rgb": 6262623 } },
-    { "query": "type: area", "color": { "a": 1, "rgb": 12040119 } },
-    { "query": "type: moc", "color": { "a": 1, "rgb": 16711680 } }
+    {
+      "query": "type: project",
+      "color": {
+        "a": 1,
+        "rgb": 11813916
+      }
+    },
+    {
+      "query": "type: goal",
+      "color": {
+        "a": 1,
+        "rgb": 12614186
+      }
+    },
+    {
+      "query": "type: feature",
+      "color": {
+        "a": 1,
+        "rgb": 13130290
+      }
+    },
+    {
+      "query": "type: task",
+      "color": {
+        "a": 1,
+        "rgb": 13535818
+      }
+    },
+    {
+      "query": "type: habit",
+      "color": {
+        "a": 1,
+        "rgb": 11045180
+      }
+    },
+    {
+      "query": "type: area",
+      "color": {
+        "a": 1,
+        "rgb": 10251087
+      }
+    },
+    {
+      "query": "type: bug",
+      "color": {
+        "a": 1,
+        "rgb": 9648427
+      }
+    },
+    {
+      "query": "type: retro",
+      "color": {
+        "a": 1,
+        "rgb": 12876632
+      }
+    },
+    {
+      "query": "type: knowledge",
+      "color": {
+        "a": 1,
+        "rgb": 3042922
+      }
+    },
+    {
+      "query": "type: literature",
+      "color": {
+        "a": 1,
+        "rgb": 5144480
+      }
+    },
+    {
+      "query": "type: snippet",
+      "color": {
+        "a": 1,
+        "rgb": 6196347
+      }
+    },
+    {
+      "query": "type: log",
+      "color": {
+        "a": 1,
+        "rgb": 7244697
+      }
+    },
+    {
+      "query": "type: person",
+      "color": {
+        "a": 1,
+        "rgb": 6714526
+      }
+    },
+    {
+      "query": "type: decision",
+      "color": {
+        "a": 1,
+        "rgb": 3496076
+      }
+    },
+    {
+      "query": "type: adr",
+      "color": {
+        "a": 1,
+        "rgb": 4878245
+      }
+    },
+    {
+      "query": "type: daily",
+      "color": {
+        "a": 1,
+        "rgb": 9077624
+      }
+    },
+    {
+      "query": "type: review",
+      "color": {
+        "a": 1,
+        "rgb": 10721931
+      }
+    },
+    {
+      "query": "type: moc",
+      "color": {
+        "a": 1,
+        "rgb": 3357253
+      }
+    },
+    {
+      "query": "type: dashboard",
+      "color": {
+        "a": 1,
+        "rgb": 3025446
+      }
+    },
+    {
+      "query": "type: memory",
+      "color": {
+        "a": 1,
+        "rgb": 6051147
+      }
+    },
+    {
+      "query": "type: idea",
+      "color": {
+        "a": 1,
+        "rgb": 9341590
+      }
+    },
+    {
+      "query": "type: meeting",
+      "color": {
+        "a": 1,
+        "rgb": 12159582
+      }
+    }
   ],
   "collapse-display": false,
   "showArrow": true,
-  "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1,
+  "textFadeMultiplier": 2,
+  "nodeSizeMultiplier": 1.2,
   "lineSizeMultiplier": 1,
   "collapse-forces": false,
-  "centerStrength": 0.518713248970312,
-  "repelStrength": 10,
+  "centerStrength": 0.5,
+  "repelStrength": 16,
   "linkStrength": 1,
-  "linkDistance": 250,
+  "linkDistance": 200,
   "scale": 1,
   "close": false
 }

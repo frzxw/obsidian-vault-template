@@ -5,6 +5,8 @@ description: Run the vault linter and clear its findings. Use on the lint-patrol
 
 # Vault lint
 
+Routines served: `lint-patrol`.
+
 ## Run
 
 `python3 tools/lint_vault.py` from the vault root. The linter checks the

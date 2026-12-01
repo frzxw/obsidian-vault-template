@@ -15,7 +15,7 @@ and in `generated` properties stays the agent's own (`agent:Muse`,
 | Role | Owns | Skills | Routines |
 |---|---|---|---|
 | Keeper | The day-to-day flow: daily notes, captures, the board's truth | vault-session, vault-daily, vault-capture | daily-note-open, daily-note-close, inbox-triage |
-| Librarian | Structure: filing, MOCs, imports promotion, graph hygiene | vault-organize, vault-lint | lint-patrol, inbox-triage |
+| Librarian | Structure: filing, MOCs, imports promotion, graph hygiene | vault-organize, vault-lint | lint-patrol, weekly-organize, inbox-triage |
 | Reviewer | The review ladder and decision revisits | vault-review | weekly-review, monthly-review, quarterly-review, annual-review, decision-revisit-scan |
 | Curator | Memory: durable facts, staleness, corrections | vault-memory | memory-refresh |
 

@@ -10,6 +10,7 @@ stack: [TypeScript, Cloudflare Workers]
 repo-url: https://github.com/example/example-project
 started: 2026-01-01
 goal: "[[Example Goal]]"
+area: "[[Example Area]]"
 deadline: 2026-03-31
 last-reviewed: 2026-01-01
 last-dependency-check: 2026-01-01
@@ -42,6 +43,10 @@ One Worker, one D1 database, no build step. Detail lives in [[ADR - Example Deci
 - Hosting: Cloudflare Workers
 - Env setup notes:
 
+## Client context
+Internal project. The client is the owner, and the feedback loop is the
+owner's own reading practice.
+
 ## Known issues / debt
 - [[Bug - Example Bug]] is open.
 
@@ -55,5 +60,5 @@ One Worker, one D1 database, no build step. Detail lives in [[ADR - Example Deci
 - ADRs: [[ADR - Example Decision]]
 - Snippets used: [[example-snippet]]
 - Area: [[Example Area]]
-- Retros: none yet
+- Retros: [[2026-01-09 Example Retro]]
 - Repo: https://github.com/example/example-project

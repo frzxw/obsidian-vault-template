@@ -11,6 +11,7 @@ stack: [Markdown]
 repo-url:
 started: 2025-09-01
 goal:
+area: "[[Example Area]]"
 deadline: 2025-12-15
 last-reviewed: 2026-01-01
 last-dependency-check: 2025-12-01
@@ -40,6 +41,18 @@ Replaced by [[Example Project]]; kept as the shape reference for archived projec
 ## Milestones
 - 2025-09-01: Started project
 - 2025-12-15: Closed and archived with its retro
+
+## Deployment
+> None. The project was documents only and never shipped anywhere.
+
+## Client context
+> Internal experiment, no client involved.
+
+## Known issues / debt
+> None carried over. Open questions moved to [[Example Project]].
+
+## Log
+- 2025-12-15: Closed and archived.
 
 ## Related
 - Successor: [[Example Project]]

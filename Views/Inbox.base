@@ -2,6 +2,7 @@
 filters:
   and:
     - file.inFolder("Inbox")
+    - status == "new"
 views:
   - type: table
     name: Unprocessed captures

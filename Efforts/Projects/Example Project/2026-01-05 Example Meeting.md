@@ -27,3 +27,6 @@ _own decision or ADR file; this note keeps the context._
 
 ## Action items
 - [ ]
+
+## Related
+- Project: [[Example Project]]

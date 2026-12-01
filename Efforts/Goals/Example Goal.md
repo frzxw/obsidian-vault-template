@@ -25,3 +25,7 @@ Progress is counted by the metric in `measure` above, checked at each monthly re
 
 ## Linked projects
 - [[Example Project]]
+
+## Review notes
+- 2026-01-11: On track. The review queue design is settled and the first
+  feature is in progress.

@@ -41,6 +41,15 @@ routines:
     outputs:
       - "One line in System/Log.md with error and warning counts"
 
+  - id: weekly-organize
+    role: librarian
+    skill: vault-organize
+    cron: "0 18 * * 0"
+    summary: File promotions, refresh MOCs, and clear graph hygiene findings.
+    outputs:
+      - "Promotions filed and MOCs updated"
+      - "Orphans linked, or listed for the owner when no link is obvious"
+
   - id: weekly-review
     role: reviewer
     skill: vault-review

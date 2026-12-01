@@ -13,7 +13,7 @@ status: to-read
 medium: article
 rating:
 progress: 0
-date-read: "<% tp.date.now('YYYY-MM-DD') %>"
+date-read:
 project: "[[Project Name]]"
 tags: [literature]
 ---

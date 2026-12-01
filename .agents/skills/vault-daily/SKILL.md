@@ -5,6 +5,8 @@ description: Create and close the daily note. Use on the daily-note-open and dai
 
 # Vault daily
 
+Routines served: `daily-note-open`, `daily-note-close`.
+
 ## Open (morning)
 
 1. If `Calendar/Daily/YYYY-MM-DD.md` for today exists, stop; the note is

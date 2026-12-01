@@ -5,6 +5,8 @@ description: Run the review ladder: weekly, monthly, quarterly, and annual revie
 
 # Vault review
 
+Routines served: `weekly-review`, `monthly-review`, `quarterly-review`, `annual-review`, `decision-revisit-scan`.
+
 ## Pick the period
 
 - Weekly: file `Calendar/Weekly/YYYY-MM-DD.md` dated the Sunday that

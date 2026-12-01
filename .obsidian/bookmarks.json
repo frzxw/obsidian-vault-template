@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "path": "Home.md",
+      "title": "Home"
+    },
+    {
+      "type": "file",
+      "path": "Views/Active Work.base",
+      "title": "Active Work"
+    },
+    {
+      "type": "file",
+      "path": "NEXT SESSION PROMPT.md",
+      "title": "Next Session"
+    },
+    {
+      "type": "file",
+      "path": "System/Memory/INDEX.md",
+      "title": "Memory Index"
+    }
+  ]
+}

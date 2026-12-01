@@ -26,6 +26,10 @@ Two engines are supported:
 Dashboards for the owner stay in `Views/` as Bases files. Queries are for
 retrieval; Bases are for display. Neither replaces the other.
 
+One scoping rule applies throughout: queries that list knowledge notes
+exclude the `System` folder, whose registry files carry `type: knowledge`
+for the linter only and are not knowledge notes.
+
 ## Work state
 
 Active projects, with deadline and goal:
@@ -112,6 +116,51 @@ TABLE status, medium, progress, rating
 FROM "Atlas/Sources"
 WHERE type = "literature" AND (status = "to-read" OR status = "reading")
 SORT status ASC, progress DESC
+```
+
+## Habits, snippets, meetings, and retros
+
+Active habits and the cadence each one runs on:
+
+```dataview
+TABLE cadence, area, started
+FROM "Efforts/Habits"
+WHERE type = "habit" AND status = "active"
+SORT file.name ASC
+```
+
+Snippets, grouped by the project they came from:
+
+```dataview
+TABLE rows.file.link AS "Snippets", rows.language AS "Language"
+WHERE type = "snippet"
+GROUP BY source
+SORT source ASC
+```
+
+Recent meetings, newest first:
+
+```dataview
+TABLE date, project, attendees
+WHERE type = "meeting"
+SORT date DESC
+LIMIT 10
+```
+
+Meetings that still hold open follow-ups:
+
+```dataview
+LIST
+WHERE type = "meeting" AND any(file.tasks, (t) => !t.completed)
+SORT date DESC
+```
+
+Retros, newest first (what each project last learned about itself):
+
+```dataview
+TABLE date, project, summary
+WHERE type = "retro"
+SORT date DESC
 ```
 
 ## Authorship and activity

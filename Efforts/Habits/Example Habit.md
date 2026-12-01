@@ -25,4 +25,4 @@ _themselves live in the daily notes._
 ## Tracking
 Measured results, when they matter, become `log` notes in `Atlas/Logs/`.
 
-Tracked in [[Example Log]].
+Tracked in [[2026-01-06 example-log]].

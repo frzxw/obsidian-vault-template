@@ -5,6 +5,8 @@ description: Capture new material into the Inbox and process the Inbox to zero. 
 
 # Vault capture
 
+Routines served: `inbox-triage`.
+
 ## Capture
 
 1. Write the capture to `Inbox/YYYY-MM-DD HHmm <slug>.md` with the

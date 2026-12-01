@@ -5,11 +5,12 @@
 !.obsidian/graph.json
 !.obsidian/core-plugins.json
 !.obsidian/daily-notes.json
+__pycache__/
+!.obsidian/types.json
+!.obsidian/templates.json
+!.obsidian/bookmarks.json
 !.obsidian/plugins/
 .obsidian/plugins/*
-!.obsidian/plugins/obsidian-icon-folder/
-.obsidian/plugins/obsidian-icon-folder/*
-!.obsidian/plugins/obsidian-icon-folder/data.json
 !.obsidian/plugins/templater-obsidian/
 .obsidian/plugins/templater-obsidian/*
 !.obsidian/plugins/templater-obsidian/data.json

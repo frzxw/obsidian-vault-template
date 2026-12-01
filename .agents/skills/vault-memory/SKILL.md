@@ -5,6 +5,8 @@ description: Curate the vault's Memory: durable facts about the owner. Use on th
 
 # Vault memory
 
+Routines served: `memory-refresh`.
+
 ## What belongs here
 
 `System/Memory/` holds facts proven durable: who the owner is, how they

@@ -13,4 +13,5 @@ Chronological session log, newest first. The live handoff between sessions is
 [[NEXT SESSION PROMPT]]; finished handoffs are archived in `Calendar/Handoffs/`.
 
 ## Sessions
-- _(no sessions recorded yet)_
+- [[2026-01-06 1700 agent-example]]: example session handoff, the shape a finished handoff takes in `Calendar/Handoffs/`.
+- [[2026-01-06]]: example daily note, one filled day from the same week the handoff closes.

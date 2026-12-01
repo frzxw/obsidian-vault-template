@@ -5,6 +5,8 @@ description: Start and end a working session in this vault. Use at the beginning
 
 # Vault session
 
+Routines served: `session-handoff`.
+
 ## Start
 
 1. Read, in this order: `System/Memory/INDEX.md`, `NEXT SESSION PROMPT.md`,
