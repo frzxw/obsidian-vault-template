@@ -6,6 +6,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- Gap-closure pass over the whole template (31 audited gaps): the linter
+  now parses frontmatter with a real YAML-subset parser, derives its rules
+  from the schema, and ships with a fixture test suite.
+- `System/schema.yaml`, the machine-readable schema. The linter validates
+  against it and fails when `System/Schema.md` drifts from it.
+- `tools/generate.py`, which generates `.obsidian/types.json` (the
+  Obsidian property type registry) and `System/index.json` (a
+  machine-readable note index for agents) from the schema, with a
+  `--check` drift gate wired into CI.
+- Linter coverage checks: field references inside Bases views and
+  Dataview queries must exist in the schema; every note type needs a
+  template, a filled example, and a read surface or a recorded waiver;
+  every agent skill must be served by a routine; the deprecated singular
+  property names (`tag`, `alias`, `cssclass`) are errors; findings can be
+  printed with `--format json`.
+- The `retro` type is complete: template, filled example, and a named
+  query. Habits, snippets, and meetings gained named queries, and the
+  Inbox view now shows only unprocessed captures.
+- A `weekly-organize` routine (Sundays 18:00) serves the vault-organize
+  skill, and every skill names the routines it serves.
+- Graph view finished for scale: color groups for all 22 types in muted
+  families by vault area, hub-and-spoke force settings, and a graph
+  standard for large vaults in the conventions.
+
+### Fixed
+- `.obsidian/templates.json`, `.obsidian/bookmarks.json`, and
+  `.obsidian/types.json` are tracked in git; clones no longer lose them.
+- One template system: the core templates plugin is off and Templater
+  renders on file creation, so notes no longer carry raw Templater
+  syntax. `core-plugins.json` uses the modern object format.
+- Example notes carry every heading their templates require, the log
+  example follows the Schema file pattern, and new literature notes no
+  longer start life with a read date.
+- The corrupted duplicated fragment in `llms.txt` is removed, the README
+  claims match the shipped template, and both install paths include the
+  pre-commit step. A written release process lives in CONTRIBUTING.
+
 ### Added
 - Standardization rules with mechanical enforcement (conventions section 15):
   English-only content, template-first creation with heading contracts, and a

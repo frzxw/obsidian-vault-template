@@ -91,9 +91,12 @@ unmatched routine is not installed.
    `Calendar/Daily/YYYY-MM-DD.md` with a Focus draft.
 2. Run `python3 tools/lint_vault.py`. It must end at 0 errors. Fix
    mechanical findings; report the rest.
-3. Append the install lines to `System/Log.md` (registration, skills,
+3. Install pre-commit (`pip install pre-commit`) and run
+   `pre-commit install`, so the vault-lint hook from
+   `.pre-commit-config.yaml` checks the vault before every commit.
+4. Append the install lines to `System/Log.md` (registration, skills,
    routines, timezone, any time shift).
-4. Commit everything with the message `chore: initialize vault`.
+5. Commit everything with the message `chore: initialize vault`.
    There is no remote yet (step 1), so nothing is pushed.
 
 ## 8. Report

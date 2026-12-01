@@ -14,8 +14,8 @@ captures, Imports/ holds read-only machine-synced material, System/ holds the
 rulebook, schema, tag registry, agent registry, operations log, memory, and
 templates, plus Queries.md, the Dataview query library agents use to read the
 vault fast. Installation is one prompt in the README, executed by the
-playbook in .agents/INSTALL.md.
-vault fast. Archive/ holds dormant material. Attachments/ holds binaries.
+playbook in .agents/INSTALL.md. Archive/ holds dormant material.
+Attachments/ holds binaries.
 
 Every note has exactly one type from the closed schema in System/Schema.md.
 Templates in System/Templates/ define each note type's shape. Tags come only

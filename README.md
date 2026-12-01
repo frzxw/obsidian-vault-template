@@ -15,7 +15,7 @@ Most vault templates organize notes for a human reader. This one also organizes 
 - **A closed schema.** 22 note types with documented properties in `System/Schema.md`. One property name always carries one value type, so dashboards never break silently.
 - **Bases for display, queries for retrieval.** Dashboards are native Obsidian Bases files in `Views/`; the kanban board uses the native Bases kanban layout and dragging a card writes its status back to frontmatter. Agents read the vault through the Dataview query library in `System/Queries.md` (with core search embeds as the no-plugin fallback), never by crawling folders.
 - **Multi-agent safety.** An agent registry (`System/Agents.md`), an append-only operations log (`System/Log.md`), provenance properties (`generated`, `verified`, `review`), and a search-before-create write contract keep several agents from corrupting each other's work.
-- **Checked by tooling.** A Python linter validates frontmatter against the schema, closed vocabularies, and secret patterns. It runs locally, as a pre-commit hook, and in GitHub Actions.
+- **Checked by tooling.** A Python linter validates frontmatter against the schema in `System/Schema.md`: property names and value formats, required and conditional properties, closed vocabularies, and secret patterns. It also checks template headings, the tag registry, English-only content, graph connectivity and reachability, and provenance and judgment metadata. It runs locally, as a pre-commit hook, and in GitHub Actions.
 - **Standardized, and the standard is enforced.** All content is written in English, every typed note starts from its template and keeps the template's headings, tags come from a closed registry, and every content note must link into the graph. The linter fails on any of these, and the graph view ships with color groups per note type (`.obsidian/graph.json`), so a well-formed vault is also a readable graph.
 - **Judgment metadata.** Notes carry the fields an agent needs to decide how to treat them: a `summary` for triage, a `sensitivity` sharing gate, `confidence` and `source-type` for trust, `verified-at` for verification freshness, and `superseded-by` so replaced notes are never cited as current. Each field has one named write trigger in the rulebook, because metadata without a trigger goes stale.
 - **Provenance on every note.** Agent-written notes record which agent and which model wrote them (`generated`, `model`, `last-edited-by`), and the query library answers "who wrote what" without digging through the ops log.
@@ -51,8 +51,10 @@ Set up my Obsidian vault from the obsidian-vault-template.
 
 Prefer to do it by hand? Click **Use this template** on GitHub (or
 clone and delete the `.git` folder), open the folder as a vault in
-Obsidian 1.14 or newer, enable Templater when prompted, fill in
-`System/Memory/about-the-owner.md`, and delete the `Example Project`
+Obsidian 1.14 or newer, enable Templater when prompted, run
+`python3 tools/lint_vault.py` once, then install pre-commit and run
+`pre-commit install` so the vault-lint hook runs before every commit.
+Fill in `System/Memory/about-the-owner.md`, and delete the `Example Project`
 folder once your first real project exists.
 
 ## Structure
@@ -85,7 +87,7 @@ Folders carry no numeric prefixes. Order comes from the names themselves and fro
 - `tools/lint_vault.py`, schema, vocabulary, orphan, and secret checks. Run `python3 tools/lint_vault.py` from the vault root.
 - `.github/workflows/vault-lint.yml`, the same checks on every push and pull request.
 - `.gitleaks.toml` and `.pre-commit-config.yaml`, secret scanning before a commit lands.
-- 20 Templater templates covering every note type, including a weekly review checklist.
+- Templater templates for every note type except the two hub types, `dashboard` and `moc`, which are maintained by hand. The set includes a weekly review checklist.
 
 ## Customizing
 
