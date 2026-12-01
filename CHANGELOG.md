@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `deploy/`, a Self-hosted LiveSync deployment pack with three sync
+  routes (Cloudflare R2, Fly.io CouchDB, own VPS with Docker) and the
+  compose stack, CouchDB settings, and Caddyfile for the VPS route.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

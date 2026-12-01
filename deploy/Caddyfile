@@ -1,0 +1,6 @@
+# Caddy reads SYNC_DOMAIN from the environment (set in .env via
+# docker-compose.yml) and obtains a HTTPS certificate for it
+# automatically. All traffic goes to CouchDB on the internal network.
+{$SYNC_DOMAIN} {
+	reverse_proxy couchdb:5984
+}

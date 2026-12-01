@@ -91,6 +91,8 @@ SKIP_PREFIXES = (
     # the fixtures hold deliberate violations and are linted by the tests
     # through --root instead.
     "tools/",
+    # The sync deployment pack is repository tooling, not vault notes.
+    "deploy/",
 )
 SKIP_FILES = {
     "README.md",

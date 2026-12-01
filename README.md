@@ -88,6 +88,7 @@ Folders carry no numeric prefixes. Order comes from the names themselves and fro
 - `.github/workflows/vault-lint.yml`, the same checks on every push and pull request.
 - `.gitleaks.toml` and `.pre-commit-config.yaml`, secret scanning before a commit lands.
 - Templater templates for every note type except the two hub types, `dashboard` and `moc`, which are maintained by hand. The set includes a weekly review checklist.
+- `deploy/`, a Self-hosted LiveSync deployment pack: three sync routes (Cloudflare R2 with no server, CouchDB on Fly.io, CouchDB in Docker on your own VPS) with the compose stack, CouchDB config, and Caddyfile for the VPS route.
 
 ## Customizing
 
