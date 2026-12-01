@@ -14,6 +14,11 @@ __pycache__/
 !.obsidian/plugins/templater-obsidian/
 .obsidian/plugins/templater-obsidian/*
 !.obsidian/plugins/templater-obsidian/data.json
+!.obsidian/plugins/obsidian-livesync/
+.obsidian/plugins/obsidian-livesync/*
+!.obsidian/plugins/obsidian-livesync/main.js
+!.obsidian/plugins/obsidian-livesync/manifest.json
+!.obsidian/plugins/obsidian-livesync/styles.css
 .DS_Store
 .trash/
 Thumbs.db

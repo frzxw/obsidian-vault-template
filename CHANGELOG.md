@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The Self-hosted LiveSync plugin (v1.0.53, by vrtmrz, MIT) is bundled in
+  `.obsidian/plugins/obsidian-livesync` and enabled in
+  `community-plugins.json`, so a fresh vault from this template can sync
+  as soon as a backend from the deploy pack is configured.
 - `deploy/`, a Self-hosted LiveSync deployment pack with three sync
   routes (Cloudflare R2, Fly.io CouchDB, own VPS with Docker) and the
   compose stack, CouchDB settings, and Caddyfile for the VPS route.

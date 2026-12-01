@@ -5,6 +5,14 @@ with the Self-hosted LiveSync plugin, on infrastructure you control.
 There are three routes, and one decision decides between them: whether
 you need real-time sync.
 
+The plugin itself is bundled with this template, in
+`.obsidian/plugins/obsidian-livesync` at version 1.0.53, and already
+enabled. It is by vrtmrz, under the MIT license, and its source lives in
+the obsidian-livesync repository on GitHub. Updates arrive through the
+community plugin browser in Obsidian as usual, so the bundled copy is a
+starting point, not a fork. Nothing syncs until you configure a backend
+below and set an encryption passphrase.
+
 Real-time sync, where an edit appears on your other devices within
 seconds, needs CouchDB. Object storage never supports real-time mode.
 It syncs periodically and whenever a note is saved, which is enough for
@@ -50,8 +58,8 @@ patch. You need a Cloudflare account.
    create a token with Object Read and Write permission scoped to this
    bucket only. Copy the access key ID, the secret access key, and the
    S3 endpoint for your account. The secret is shown once.
-4. Install the plugin. In Obsidian, open Settings, Community plugins,
-   browse for Self-hosted LiveSync, install it, and enable it.
+4. The plugin is already bundled and enabled. If you turned it off,
+   turn Self-hosted LiveSync back on in Settings, Community plugins.
 5. Configure the first device. In the plugin settings, choose Object
    Storage as the remote type. Fill in the endpoint, the bucket name,
    the access key ID, and the secret access key. Set the vault
@@ -123,7 +131,7 @@ never type server credentials into the other devices by hand.
 1. On the first device, open the Self-hosted LiveSync settings and
    generate a Setup URI. The plugin may ask you to set a separate
    passphrase for the URI itself.
-2. On each other device, install and enable the plugin, then import
+2. On each other device, make sure the bundled plugin is enabled, then import
    the Setup URI when the plugin offers it. The device picks up the
    server, the credentials, and the encryption settings from the URI.
 3. Setup URIs are ephemeral by default. A URI works inside a seven-day
